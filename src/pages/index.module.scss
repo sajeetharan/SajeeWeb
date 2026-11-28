@@ -35,7 +35,7 @@
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 1fr);
+  grid-template-columns: minmax(18rem, 1fr) minmax(0, 1.65fr);
   align-items: center;
   gap: 3rem;
   padding: 1rem 0 3rem;
@@ -61,24 +61,53 @@
   justify-content: flex-start;
 }
 
-.projectCta {
+.primaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.projectCta,
+.secondaryCta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
   min-height: 44px;
-  margin-top: 1rem;
   padding: 0.65rem 1rem;
+  border: 1px solid var(--ifm-color-primary);
   border-radius: 0.5rem;
+  font-weight: 650;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 3px solid var(--ifm-color-primary);
+    outline-offset: 3px;
+  }
+}
+
+.projectCta {
   background: var(--ifm-color-primary);
   color: var(--ifm-background-color);
-  font-weight: 650;
 
   &:hover,
   &:focus-visible {
     background: var(--ifm-color-primary-dark);
     color: var(--ifm-background-color);
     text-decoration: none;
+  }
+}
+
+.secondaryCta {
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-primary);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--ifm-color-emphasis-100);
+    color: var(--ifm-color-primary-dark);
+    text-decoration: underline;
   }
 }
 
@@ -172,6 +201,14 @@
   }
 
   .socials {
+    justify-content: center;
+  }
+
+  .primaryActions {
+    justify-content: center;
+  }
+
+  .introCopy .links {
     justify-content: center;
   }
 

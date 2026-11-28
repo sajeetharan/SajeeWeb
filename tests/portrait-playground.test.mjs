@@ -223,7 +223,7 @@ test("independent office objects provide navigation with Projects, GitHub, and I
     ["/talks", "Talks"],
     ["/projects", "Projects"],
     ["/awards", "Awards"],
-    ["/mentored", "Get Mentored"],
+    ["/mentored", "Happy to help"],
     ["/developers", "Developers"],
   ]) {
     const link = nav.match(
@@ -276,12 +276,43 @@ test("the office includes Microsoft branding and existing MVP and GDE award phot
   );
 });
 
-test("office navigation has persistent destination labels without instruction text", async () => {
+test("office navigation has persistent labels and direct shortcuts before the room", async () => {
   const html = await readFile("build/index.html", "utf8");
-  assert.doesNotMatch(
+  assert.match(
     html,
-    /desk-explore-prompt|Take a look around|Tap or click an object to explore/,
+    /data-desk-explore-hint="true">Explore the labeled objects, or use these shortcuts\.<\/p>/,
   );
+  const shortcuts = html.match(
+    /<nav\b[^>]*aria-label="Office section shortcuts"[^>]*>[\s\S]*?<\/nav>/,
+  )?.[0];
+  assert.ok(shortcuts, "sections must be reachable without exploring objects");
+  assert.ok(
+    html.indexOf(shortcuts) < html.indexOf('id="developer-desk-scene"'),
+  );
+  assert.equal((shortcuts.match(/<a\b/g) ?? []).length, 6);
+  const room = html.match(
+    /<nav\b[^>]*aria-label="Explore my developer desk"[^>]*>[\s\S]*?<\/nav>/,
+  )?.[0];
+  assert.ok(room);
+  for (const [url, label] of [
+    ["/blogs", "Blogs"],
+    ["/talks", "Talks"],
+    ["/mentored", "Happy to help"],
+    ["/awards", "Awards"],
+    ["/projects", "Projects"],
+    ["/developers", "Developers"],
+  ]) {
+    assert.match(
+      shortcuts,
+      new RegExp(`<a\\b[^>]*href="${url}"[^>]*>${label}</a>`),
+    );
+    assert.match(
+      room,
+      new RegExp(
+        `<a\\b(?=[^>]*href="${url}")(?=[^>]*aria-label="${label}")[^>]*>`,
+      ),
+    );
+  }
   const links = [
     ...html.matchAll(/<a\b[^>]*data-desk-object="[^"]+"[^>]*>([\s\S]*?)<\/a>/g),
   ];

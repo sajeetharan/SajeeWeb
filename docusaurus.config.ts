@@ -206,7 +206,7 @@ const config: Config = {
         { to: "/talks", label: "Talks", position: "left" },
         { to: "/projects", label: "Projects", position: "left" },
         { to: "/awards", label: "Awards", position: "left" },
-        { to: "/mentored", label: "Get Mentored", position: "left" },
+        { to: "/mentored", label: "Happy to help", position: "left" },
         { to: "/developers", label: "Developers", position: "left" },
         {
           type: "dropdown",

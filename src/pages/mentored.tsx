@@ -11,9 +11,9 @@ import {
 import { profile } from "../data/profile";
 import styles from "./mentored.module.scss";
 
-const title = "Get Mentored";
+const title = "Happy to help";
 const description =
-  "Helping engineers transition into Product Management and prepare confidently for PM interviews.";
+  "Questions about moving from engineering to product management or preparing for a PM interview? Here are some ways I can help.";
 
 export default function Mentored(): JSX.Element {
   return (
@@ -21,12 +21,13 @@ export default function Mentored(): JSX.Element {
       <main className={styles.mentoredPage}>
         <div className="container">
           <div className={styles.header}>
-            <p className={styles.eyebrow}>1:1 GUIDANCE ON TOPMATE</p>
-            <h1>From engineering to Product Management.</h1>
+            <p className={styles.eyebrow}>Engineering and product management</p>
+            <h1>Happy to help.</h1>
             <p className={styles.subtitle}>{description}</p>
             <p className={styles.credibility}>
-              {profile.jobTitle} at {profile.employer.name}. Practical guidance
-              grounded in engineering, Azure, developer experience, and AI.
+              I&apos;m a {profile.jobTitle} at {profile.employer.name}. I draw
+              on my experience in engineering, Azure, developer tools, and AI
+              when we talk through your questions.
             </p>
             <a
               href={topmateServiceUrl(discoveryCall.id)}
@@ -48,7 +49,7 @@ export default function Mentored(): JSX.Element {
             className={styles.expectations}
             aria-labelledby="checklist-title"
           >
-            <h2 id="checklist-title">Not ready to book? Start here.</h2>
+            <h2 id="checklist-title">A resource you can use on your own</h2>
             <p>
               Use the free Engineer &rarr; PM readiness checklist to identify
               transferable skills and choose one gap to work on. No email signup
@@ -69,9 +70,11 @@ export default function Mentored(): JSX.Element {
           >
             <div className={styles.sectionHeader}>
               <h2 id="mentoring-testimonials-title">
-                Clearer paths. Practical next steps.
+                Feedback from past conversations
               </h2>
-              <p>Selected excerpts from mentees on Topmate.</p>
+              <p>
+                Selected excerpts from people I&apos;ve spoken with on Topmate.
+              </p>
             </div>
             <div className={styles.testimonialGrid}>
               {mentoringTestimonials.map(({ topic, quote }) => (

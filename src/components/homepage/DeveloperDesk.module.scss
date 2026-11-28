@@ -31,6 +31,56 @@
   width: 100%;
 }
 
+.desk .exploreHint {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 0.4rem;
+    background: var(--ifm-background-surface-color);
+    color: var(--ifm-color-primary-dark);
+    font-size: 0.85rem;
+    font-weight: 650;
+    text-decoration: underline;
+
+    &:hover {
+      background: var(--ifm-color-emphasis-100);
+      border-color: var(--ifm-color-primary);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--ifm-color-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    a {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
 .scene {
   position: relative;
   container-type: inline-size;

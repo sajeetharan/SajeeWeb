@@ -20,9 +20,7 @@ test("the simplified homepage keeps direct work and mentoring paths", async () =
   const html = await readFile("build/index.html", "utf8");
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
-  for (const [url, label] of [
-    ["/mentored", "Start with a free discovery call"],
-  ]) {
+  for (const [url, label] of [["/mentored", "Talk through a question"]]) {
     assert.ok(main.includes(`href="${url}"`));
     assert.ok(main.includes(label));
   }
@@ -33,10 +31,39 @@ test("the simplified homepage keeps direct work and mentoring paths", async () =
   assert.match(html, /id="work"[^>]*href="\/projects"/);
   assert.match(main, /Featured projects/);
   assert.match(main, /href="#featured-projects"/);
-  const introduction = main.match(/<h1\b[\s\S]*?<\/header>/)?.[0];
+  const introduction = main
+    .match(/<h1\b[\s\S]*?<\/header>/)?.[0]
+    ?.split(/<div\b[^>]*data-developer-desk/)[0];
   assert.ok(introduction);
+  const actions = introduction.match(
+    /<nav\b[^>]*aria-label="Browse my work"[^>]*>([\s\S]*?)<\/nav>/,
+  )?.[1];
+  assert.ok(actions, "work navigation must sit beside the introduction");
+  for (const [url, label] of [
+    ["#featured-projects", "View projects"],
+    ["/blogs", "Read articles"],
+    ["/talks", "Watch talks"],
+  ]) {
+    assert.match(actions, new RegExp(`<a\\b[^>]*href="${url}"[^>]*>${label}`));
+  }
+  assert.match(main, /id="mentoring-title">Happy to help<\/h2>/);
+  assert.doesNotMatch(html, />Get Mentored</);
   assert.doesNotMatch(introduction, /Microsoft MVP|Google Developer Expert/);
   assert.match(main, /<h2\b[^>]*id="featured-projects"/);
+  assert.ok(
+    main.indexOf("<h1>") < main.indexOf('data-developer-desk="true"'),
+    "professional introduction and actions must precede the optional office",
+  );
+  assert.ok(
+    main.indexOf('aria-label="Browse my work"') <
+      main.indexOf('aria-label="Social profiles"'),
+  );
+  const contactActions = main.match(
+    /<nav\b[^>]*aria-label="Background and contact"[^>]*>[\s\S]*?<\/nav>/,
+  )?.[0];
+  assert.ok(contactActions);
+  assert.match(contactActions, /href="\/career">Professional background<\/a>/);
+  assert.match(contactActions, /href="\/contact">Ask a question<\/a>/);
   assert.ok(
     main.indexOf("Featured projects") < main.indexOf("Writing &amp; talks"),
   );
@@ -156,8 +183,8 @@ test("mentoring landing page leads with a free call, approved proof, and actiona
   const html = await readFile("build/mentored/index.html", "utf8");
   const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
-  assert.match(main, /From engineering to Product Management\./);
-  assert.match(main, /Helping engineers transition into Product Management/);
+  assert.match(main, /<h1>Happy to help\.<\/h1>/);
+  assert.match(main, /Questions about moving from engineering/);
   const freeCall = main.indexOf("Book a free 15-minute discovery call");
   const testimonials = main.indexOf('id="mentoring-testimonials-title"');
   const services = main.indexOf('id="mentoring-services-title"');

@@ -16,7 +16,7 @@ if (!github) throw new Error("The developer desk requires a GitHub profile.");
 const objects = [
   { route: "/blogs", label: "Blogs", kind: "notebook" },
   { route: "/talks", label: "Talks", kind: "microphone" },
-  { route: "/mentored", label: "Get Mentored", kind: "coffee" },
+  { route: "/mentored", label: "Happy to help", kind: "coffee" },
   { route: "/awards", label: "Awards", kind: "trophy" },
   { route: "/projects", label: "Projects", kind: "noticeboard" },
   { route: "/developers", label: "Developers", kind: "robot" },
@@ -159,6 +159,18 @@ export function DeveloperDesk(): JSX.Element {
 
   return (
     <div className={styles.desk} data-developer-desk>
+      <p className={styles.exploreHint} data-desk-explore-hint>
+        Explore the labeled objects, or use these shortcuts.
+      </p>
+      <nav className={styles.shortcuts} aria-label="Office section shortcuts">
+        {objects
+          .filter((object) => object.route.startsWith("/"))
+          .map((object) => (
+            <Link key={object.kind} to={object.route}>
+              {object.label}
+            </Link>
+          ))}
+      </nav>
       <div
         id="developer-desk-scene"
         ref={scene}
@@ -267,7 +279,7 @@ export function DeveloperDesk(): JSX.Element {
         className={styles.newsBanner}
         data-desk-reviews
         data-review-motion={reviewsRunning ? "running" : "paused"}
-        aria-label="Mentoring review excerpts"
+        aria-label="Feedback from past conversations"
         onPointerEnter={(event) => {
           if (event.pointerType !== "touch") setReviewsHovered(true);
         }}
@@ -280,7 +292,7 @@ export function DeveloperDesk(): JSX.Element {
         }}
       >
         <p className={styles.newsHeading}>
-          Mentoring news <span>{review.source}</span>
+          From past conversations <span>{review.source}</span>
         </p>
         <div
           className={styles.reviewStack}

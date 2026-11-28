@@ -25,20 +25,32 @@ export default function Home(): JSX.Element {
       </Head>
       <main className={styles.home}>
         <header id="about" tabIndex={-1} className={styles.intro}>
-          <DeveloperDesk />
           <div className={styles.introCopy}>
             <h1>Hi, I&apos;m Sajee.</h1>
             <p>
               {profile.jobTitle} at {profile.employer.name}.
             </p>
             <p>I build developer tools and AI agents.</p>
-            <Link className={styles.projectCta} to="#featured-projects">
-              Explore my projects <span aria-hidden="true">&rarr;</span>
-            </Link>
+            <nav className={styles.primaryActions} aria-label="Browse my work">
+              <Link className={styles.projectCta} to="#featured-projects">
+                View projects <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link className={styles.secondaryCta} to="/blogs">
+                Read articles <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link className={styles.secondaryCta} to="/talks">
+                Watch talks <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </nav>
+            <nav className={styles.links} aria-label="Background and contact">
+              <Link to="/career">Professional background</Link>
+              <Link to="/contact">Ask a question</Link>
+            </nav>
             <div className={styles.socials}>
               <NavbarSocialLinks inline />
             </div>
           </div>
+          <DeveloperDesk />
         </header>
 
         <section className={styles.section} aria-labelledby="featured-projects">
@@ -91,17 +103,27 @@ export default function Home(): JSX.Element {
           className={styles.section}
           aria-labelledby="mentoring-title"
         >
-          <h2 id="mentoring-title">Mentoring</h2>
-          <p>Engineer to product manager.</p>
-          <Link
-            className={styles.textLink}
-            to="/mentored"
-            data-mentoring-source="homepage"
-            data-mentoring-action="explore"
-          >
-            Start with a free discovery call{" "}
-            <span aria-hidden="true">&rarr;</span>
-          </Link>
+          <h2 id="mentoring-title">Happy to help</h2>
+          <p>
+            Engineering to product management, or PM interviews? Start with a
+            free checklist, or bring a question.
+          </p>
+          <div className={styles.links}>
+            <Link
+              to="/engineer-to-pm-checklist"
+              data-mentoring-source="homepage"
+              data-mentoring-action="checklist"
+            >
+              Use the free PM checklist <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              to="/mentored"
+              data-mentoring-source="homepage"
+              data-mentoring-action="explore"
+            >
+              Talk through a question <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
         </section>
 
         <section

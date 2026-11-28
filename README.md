@@ -55,7 +55,7 @@ its approved testimonials and original source links.
 
 ### Mentoring services
 
-The Get Mentored page (`src/pages/mentored.tsx`) promotes Topmate exclusively,
+The Happy to help page (`src/pages/mentored.tsx`) uses conversational copy and links to Topmate exclusively,
 with direct links to all five services, led by the free 15-minute Discovery Call,
 followed by 1:1 Mentorship, PM Interview Prep, Pathway to Product Management,
 and Ask me anything. The page focuses on engineer-to-PM transitions and
@@ -65,7 +65,7 @@ Service names, formats, durations, links, and the free discovery call were
 verified against the public Topmate profile on November 9, 2026; keep them
 aligned when offerings change. Other pricing and availability remain on Topmate.
 ADPList remains a source for the retained review component, not a booking
-option on the Get Mentored page.
+option on the Happy to help page.
 
 The homepage and SkillGraph award link to mentoring. Blog posts opt into a
 career mentoring CTA with `mentoring: true` in front matter. The selected career,
@@ -118,16 +118,20 @@ Cream headings keep the dark palette warm. Shared theme tokens live in
 `src/css/custom.scss`; homepage highlights and blog controls use those tokens
 rather than hard-coded cyan. Existing browser-tab artwork is unchanged.
 
-The landing page in `src/pages/index.tsx` keeps a concise introduction,
-writing/talk links, mentoring, and contact links.
+The landing page in `src/pages/index.tsx` leads with the professional
+introduction and explicit Projects, Articles, and Talks actions before the
+optional office, including in mobile reading and keyboard order. Professional
+background and Ask a question text links appear before social icons.
+The Happy to help section leads with the free, self-guided PM checklist and
+offers a separate Talk through a question link, rather than a mentoring pitch.
 Its browser and social-sharing title use the full name, Sajeetharan Sinnathurai;
 the visible greeting retains Sajee, while the navbar title beside the portrait
 reads "I help Developers build what's next".
 Compact GitHub, LinkedIn, X/Twitter, and email icons sit below the introduction
 for quick contact, reusing the existing social-link component with accessible
 names and 44px targets. Text contact links remain near the bottom.
-Selected work is no longer shown on the landing page; projects remain accessible
-from Projects in the navbar and Work in the compact footer. The footer also links to the career
+Three featured projects provide work evidence on the landing page; projects
+also remain accessible from Projects in the navbar and Work in the compact footer. The footer also links to the career
 profile, contact, topics, and privacy. The existing `#about`, `#work`, `#talks`,
 `#mentoring`, and `#connect` targets remain available.
 
@@ -144,21 +148,22 @@ focusing it plays an independent reaction: the note flutters, books bounce,
 microphone swings, mug tilts with rising steam, trophy rocks and sparkles,
 robot wiggles and blinks, GitHub sticker bounces, and Instagram photo sways.
 Link targets stay fixed while their artwork moves.
-The scene itself is the navigation at every screen size, without a separate
-button grid. "My Projects" is written on a pinned wall note and links to Projects.
-The books, microphone, mug, trophy, and robot link to Blogs, Talks, Get Mentored,
+The scene remains interactive at every screen size. A short, persistent hint
+and direct section shortcuts above the room make navigation discoverable
+without guessing which objects are links. Shortcuts reuse the room's internal
+destinations (Blogs, Talks, Happy to help, Awards, Projects, and Developers)
+and become a two-column grid on mobile, with 44px targets and keyboard focus
+outlines. They work without JavaScript or hover.
+"My Projects" is written on a pinned wall note and links to Projects.
+The books, microphone, mug, trophy, and robot link to Blogs, Talks, Happy to help,
 Awards, and Developers. An official GitHub logo sticker on the laptop links
 to the GitHub profile, reusing the social-link component's icon and URL.
 The Instagram photo on the wall links to `https://www.instagram.com/sajeetharan/`;
 its official camera glyph comes from Simple Icons (CC0).
 Small arrow badges and persistent destination labels mark every navigation
-object, without an instruction paragraph. Labels remain readable without
+object. Labels remain readable without
 hovering or waiting for animation, and adapt to the scene's actual width.
-While the visible scene is idle, an object takes a turn every four seconds
-to perform its own motion, starting with Projects. These invitations
-yield to hovering or keyboard-focusing navigation and stop in a hidden tab,
-outside the viewport, or with reduced motion. The static arrow cues and
-destination labels remain available without animation.
+The static arrow cues and destination labels remain available without animation.
 Every object has an accessible
 name and a minimum 44px target. Percentage-based positions keep these links
 attached to the artwork as it resizes.
@@ -206,7 +211,7 @@ The wall displays framed photographs of the actual Microsoft MVP award
 (2017-2019) and Google Developer Expert recognition (2018-present), reusing the optimized
 images from `static/img/awards/thumbnails`. These are background artwork;
 the trophy still provides the existing Awards navigation.
-A compact "Mentoring news" banner below the desk shows 14 short review excerpts
+A compact "From past conversations" banner below the desk shows 14 short review excerpts
 verified on the public Topmate and ADPList profiles on 2026-11-23, stored in
 `src/data/mentoring.ts`. Each entry retains its platform, public source URL,
 and author when displayed by the source. The original curated Topmate pair
@@ -219,7 +224,7 @@ It does not claim LinkedIn recommendations without verified excerpts.
 The photographic playground, line portrait, and greeting-eyes components remain available but are not
 mounted on the homepage.
 
-The shared navbar shows Blogs, Talks, Projects, Awards, Get Mentored, and
+The shared navbar shows Blogs, Talks, Projects, Awards, Happy to help, and
 Developers directly, with About me, Contact, and Hire Me under More.
 The longer brand title wraps beside the logo, and mobile navigation retains
 the native menu. No routes were removed. Light mode is the default, with system
@@ -228,8 +233,13 @@ their saved choice.
 
 ### Recruiter and collaborator paths
 
-The homepage pairs the office with a clear introduction and an "Explore my
-projects" action, without repeating the award credentials under the greeting.
+The homepage pairs the office with a clear introduction and a labeled work
+navigation group: View projects, Read articles, and Watch talks. Projects use
+the primary filled button; articles and talks use outlined buttons with
+44px-minimum heights and visible keyboard focus. The introduction does not
+repeat the award credentials under the greeting. The Happy to help section
+offers resources and conversation rather than a booking-first pitch; the
+existing `/mentored` route, service details, and booking links are preserved.
 The wall artwork and trophy link retain award discovery.
 Three featured project cards appear before Writing
 & talks, with descriptions and explicit source links drawn from the shared

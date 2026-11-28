@@ -12,7 +12,7 @@ test("navigation restores all six headings and keeps secondary pages accessible"
     "Talks",
     "Projects",
     "Awards",
-    "Get Mentored",
+    "Happy to help",
     "Developers",
     "More",
   ];

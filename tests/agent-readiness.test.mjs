@@ -118,6 +118,8 @@ test("homepage is meaningful without JavaScript", async () => {
   const text = main
     .replace(projectCards, " ")
     .replace(/<section\b[^>]*data-desk-reviews[^>]*>[\s\S]*?<\/section>/g, " ")
+    .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/g, " ")
+    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, " ")
     .replace(/<div\b[^>]*\shidden(?:="[^"]*")?[^>]*>[\s\S]*?<\/div>/gi, " ")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
@@ -127,7 +129,7 @@ test("homepage is meaningful without JavaScript", async () => {
   assert.match(html, /<h1\b[^>]*>Hi, I&#x27;m Sajee\.<\/h1>/);
   assert.ok(
     text.split(/\s+/).length <= 90,
-    `expected at most 90 overview words outside project cards and reviews, got ${text.split(/\s+/).length}`,
+    `expected at most 90 overview prose words outside navigation, artwork, project cards, and reviews, got ${text.split(/\s+/).length}`,
   );
   for (const phrase of ["Principal Product Manager", "Microsoft", "Writing"]) {
     assert.ok(text.includes(phrase), `missing visible content: ${phrase}`);
@@ -140,9 +142,18 @@ test("homepage mentoring stays concise and links to the full mentoring journey",
     /<section\b[^>]*aria-labelledby="mentoring-title"[\s\S]*?<\/section>/,
   )?.[0];
   assert.ok(section, "expected the mentoring section");
-  assert.match(section, /Engineer to product manager/);
+  assert.match(section, /Engineering to product management/);
   assert.match(section, /href="\/mentored"/);
-  assert.match(section, /Start with a free discovery call/);
+  assert.match(section, /Talk through a question/);
+  assert.match(
+    section,
+    /<a\b(?=[^>]*href="\/engineer-to-pm-checklist")(?=[^>]*data-mentoring-action="checklist")[^>]*>Use the free PM checklist/,
+  );
+  assert.ok(
+    section.indexOf('href="/engineer-to-pm-checklist"') <
+      section.indexOf('href="/mentored"'),
+    "self-guided assistance should appear before the conversation handoff",
+  );
   assert.match(section, /data-mentoring-source="homepage"/);
   assert.doesNotMatch(section, /<iframe\b/);
 });

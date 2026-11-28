@@ -315,6 +315,12 @@
     transform: rotate(-12deg);
   }
 }
+@media (max-width: 480px) {
+  .toolChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .photo {
     cursor: none;
