@@ -8,6 +8,38 @@ import redirects from "../worker/blog-redirects.mjs";
 
 const guide = "building-playful-portfolio-with-consent-first-ai";
 
+test("WeAreDevelopers recap publishes the recording and both conference photos", async () => {
+  const slug = "teaching-ai-coding-agents-to-build-it-right-the-first-time";
+  const recording = `https://www.wearedevelopers.com/videos/100652-${slug}`;
+  const html = await readFile(`build/blogs/${slug}/index.html`, "utf8");
+  const markdown = await readFile(`build/blogs/${slug}/index.md`, "utf8");
+  assert.ok(html.includes(`href="${recording}"`));
+  assert.ok(markdown.includes(recording));
+  for (const name of ["on-stage", "audience"]) {
+    const match = html.match(
+      new RegExp(
+        `<img\\b[^>]*src="([^"]*wearedevelopers-india-2026-${name}[^"]*\\.jpg)"`,
+      ),
+    );
+    assert.ok(match, `missing photo: ${name}`);
+    const image = match[1];
+    assert.ok(markdown.includes(image));
+    const bytes = await readFile(path.join("build", image));
+    assert.equal(bytes.readUInt16BE(0), 0xffd8, `${name} must be a JPEG`);
+  }
+  for (const page of [
+    "build/blogs/index.html",
+    "build/blogs/archive/index.html",
+  ]) {
+    const listing = await readFile(page, "utf8");
+    assert.ok(listing.includes(`href="/blogs/${slug}"`), page);
+  }
+  const sitemap = await readFile("build/sitemap.xml", "utf8");
+  assert.ok(
+    sitemap.includes(`<loc>https://www.sajeetharan.dev/blogs/${slug}</loc>`),
+  );
+});
+
 test("talks publish the featured recording first and link community sessions", async () => {
   const featuredTitle =
     "Teaching AI Coding Agents to Build It Right the First Time";
