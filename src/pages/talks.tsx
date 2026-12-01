@@ -6,6 +6,49 @@ import { UpcomingEvents } from "../components/talks/UpcomingEvents";
 
 const talks: TalkMetadata[] = [
   {
+    title: "Teaching AI Coding Agents to Build It Right the First Time",
+    description:
+      "Learn how to guide AI coding agents with reusable skills, bounded context, and production rules. This session explores practical workflows for better database queries, portable agent skills, MCP tool permissions, and validating agent outputs.",
+    events: [
+      {
+        name: "WeAreDevelopers Conference India 2026",
+        location: "Bengaluru, India",
+        date: new Date(2026, 10, 26),
+      },
+    ],
+    recordingURL:
+      "https://www.wearedevelopers.com/videos/100652-teaching-ai-coding-agents-to-build-it-right-the-first-time",
+    topics: ["AI", "MCP", "Developer Tools", "Conference"],
+  },
+  {
+    title: "DevFest Sri Lanka 2026 - Main Conference",
+    description:
+      "Joining the Main Conference stage at DevFest Sri Lanka 2026, hosted by the Sri Lankan Google developer community. See the speaker announcement for event details.",
+    events: [
+      {
+        name: "DevFest Sri Lanka 2026",
+        location: "Monarch Imperial, Colombo, Sri Lanka",
+        date: new Date(2027, 0, 3),
+      },
+    ],
+    sessionURL: "https://www.instagram.com/p/DgRWtZOh8xB/",
+    topics: ["Conference"],
+  },
+  {
+    title: "Building AI Agents - Road to DevFest Workshop",
+    description:
+      "Go beyond AI-assisted coding in this online workshop with GDG Kathmandu. Explore how AI agents connect tools and APIs, make decisions, and execute tasks autonomously.",
+    events: [
+      {
+        name: "GDG Kathmandu - Road to DevFest Online Workshop Series",
+        location: "Google Meet, Virtual Event",
+        date: new Date(2026, 10, 21),
+      },
+    ],
+    sessionURL: "https://www.instagram.com/p/Df6Hl5UkW9h/",
+    topics: ["AI", "Workshop"],
+  },
+  {
     title:
       "Turning Coding Agents into an Azure Cosmos DB Expert with the Agent Kit",
     description:

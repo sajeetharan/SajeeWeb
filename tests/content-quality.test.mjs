@@ -8,6 +8,36 @@ import redirects from "../worker/blog-redirects.mjs";
 
 const guide = "building-playful-portfolio-with-consent-first-ai";
 
+test("talks publish the featured recording first and link community sessions", async () => {
+  const featuredTitle =
+    "Teaching AI Coding Agents to Build It Right the First Time";
+  for (const file of ["build/talks/index.html", "build/talks/index.md"]) {
+    const content = await readFile(file, "utf8");
+    for (const value of [
+      featuredTitle,
+      "https://www.wearedevelopers.com/videos/100652-teaching-ai-coding-agents-to-build-it-right-the-first-time",
+      "DevFest Sri Lanka 2026 - Main Conference",
+      "https://www.instagram.com/p/DgRWtZOh8xB/",
+      "Building AI Agents - Road to DevFest Workshop",
+      "https://www.instagram.com/p/Df6Hl5UkW9h/",
+    ]) {
+      assert.ok(content.includes(value), `${file}: missing ${value}`);
+    }
+    assert.ok(
+      content.indexOf(featuredTitle) <
+        content.indexOf("DevFest Sri Lanka 2026 - Main Conference"),
+      `${file}: featured recording must precede the community sessions`,
+    );
+    assert.ok(
+      content.indexOf(featuredTitle) <
+        content.indexOf(
+          "Turning Coding Agents into an Azure Cosmos DB Expert with the Agent Kit",
+        ),
+      `${file}: featured recording must precede existing talks`,
+    );
+  }
+});
+
 test("developer examples use published Markdown and a working resources anchor", async () => {
   const html = await readFile("build/developers/index.html", "utf8");
   assert.match(html, /href="#resources-heading"/);
