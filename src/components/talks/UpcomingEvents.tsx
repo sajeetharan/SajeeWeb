@@ -6,20 +6,19 @@ export function UpcomingEvents(): JSX.Element {
     <aside className={styles.upcoming} aria-label="Upcoming events">
       <div>
         <h2>Upcoming Events</h2>
-        <h3>WeAreDevelopers Conference India</h3>
+        <h3>DevFest Sri Lanka 2026</h3>
         <p>
-          <time dateTime="2026-11-25">25</time>&ndash;
-          <time dateTime="2026-11-26">26 November 2026</time>
-          {" / "}Bengaluru, India
+          <time dateTime="2027-01-03">3 January 2027</time>
+          {" / "}Colombo, Sri Lanka
         </p>
       </div>
       <a
-        href="https://www.wearedevelopers.com/conference-india/agenda"
+        href="https://devfest.lk/tickets"
         target="_blank"
         rel="noopener noreferrer"
         className={styles.agenda}
       >
-        View agenda &rarr;
+        Get tickets &rarr;
         <span className={styles.visuallyHidden}> (opens in a new tab)</span>
       </a>
     </aside>

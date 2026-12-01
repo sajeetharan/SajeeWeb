@@ -222,14 +222,16 @@ test("Get Mentored lists Topmate-only booking links and the free checklist resou
 test("upcoming conference details remain available on the talks page", async () => {
   for (const file of ["build/talks/index.html"]) {
     const html = await readFile(file, "utf8");
-    assert.match(html, /WeAreDevelopers Conference India/);
-    assert.match(html, /datetime="2026-11-25"/i);
-    assert.match(html, /datetime="2026-11-26"/i);
-    assert.match(html, /Bengaluru, India/);
-    assert.match(
-      html,
-      /href="https:\/\/www\.wearedevelopers\.com\/conference-india\/agenda"/,
-    );
+    const upcoming = html.match(
+      /<aside\b[^>]*aria-label="Upcoming events"[^>]*>([\s\S]*?)<\/aside>/,
+    )?.[1];
+    assert.ok(upcoming, "expected the upcoming event banner");
+    assert.match(upcoming, /DevFest Sri Lanka 2026/);
+    assert.match(upcoming, /datetime="2027-01-03"/i);
+    assert.match(upcoming, /3 January 2027/);
+    assert.match(upcoming, /Colombo, Sri Lanka/);
+    assert.match(upcoming, /href="https:\/\/devfest\.lk\/tickets"/);
+    assert.doesNotMatch(upcoming, /WeAreDevelopers/);
     assert.doesNotMatch(html, /Azure Cosmos DB Live — August 2026/);
   }
 });
