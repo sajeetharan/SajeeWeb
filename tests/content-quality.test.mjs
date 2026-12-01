@@ -8,13 +8,16 @@ import redirects from "../worker/blog-redirects.mjs";
 
 const guide = "building-playful-portfolio-with-consent-first-ai";
 
-test("WeAreDevelopers recap publishes the recording and both conference photos", async () => {
+test("WeAreDevelopers recap publishes the recording, slides and both conference photos", async () => {
   const slug = "teaching-ai-coding-agents-to-build-it-right-the-first-time";
   const recording = `https://www.wearedevelopers.com/videos/100652-${slug}`;
   const html = await readFile(`build/blogs/${slug}/index.html`, "utf8");
   const markdown = await readFile(`build/blogs/${slug}/index.md`, "utf8");
   assert.ok(html.includes(`href="${recording}"`));
   assert.ok(markdown.includes(recording));
+  const slides = "https://sajeetharan.github.io/talks-presentation/";
+  assert.ok(html.includes(`href="${slides}"`));
+  assert.ok(markdown.includes(slides));
   for (const name of ["on-stage", "audience"]) {
     const match = html.match(
       new RegExp(

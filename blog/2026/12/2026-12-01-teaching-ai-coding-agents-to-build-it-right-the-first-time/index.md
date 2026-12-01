@@ -25,7 +25,7 @@ I like that question because it gets past the excitement of watching code appear
 
 On November 26, I spoke about this at WeAreDevelopers Conference India 2026 in Bengaluru. The session was called _Teaching AI Coding Agents to Build It Right the First Time_.
 
-The [recording is now available](https://www.wearedevelopers.com/videos/100652-teaching-ai-coding-agents-to-build-it-right-the-first-time). Here are a few things I wanted people to take away from it.
+The [recording is now available](https://www.wearedevelopers.com/videos/100652-teaching-ai-coding-agents-to-build-it-right-the-first-time), and you can [browse the slides in your browser](https://sajeetharan.github.io/talks-presentation/). Here are a few things I wanted people to take away from it.
 
 <!-- truncate -->
 
@@ -113,5 +113,7 @@ Thank you to the WeAreDevelopers organizers and everyone who joined the session 
 If this sounds familiar, the full talk is about 27 minutes:
 
 [Watch Teaching AI Coding Agents to Build It Right the First Time](https://www.wearedevelopers.com/videos/100652-teaching-ai-coding-agents-to-build-it-right-the-first-time)
+
+[View the presentation slides](https://sajeetharan.github.io/talks-presentation/). Use the left and right arrow keys to move between slides, or press F for fullscreen.
 
 And if you try one thing from it, make it this: take a correction you've given your agent more than once, and decide where it really belongs. A reusable skill? A test? A permission check? It probably deserves a better home than your next prompt.
