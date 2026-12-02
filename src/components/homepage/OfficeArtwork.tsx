@@ -54,20 +54,28 @@ export function OfficeBackground(): JSX.Element {
       role="img"
       aria-label="An original illustrated office with a lifelike portrait of Sajeetharan, independently illustrated navigation objects, a keyboard, laptop, cloud monitor, books, plants, and a phone. A Microsoft logo is on his shirt, with framed Microsoft MVP (2017-2019) and Google Developer Expert (2018-present) award photographs on the wall."
       stroke="var(--office-ink)"
-      strokeWidth="2"
+      strokeWidth="1.5"
       strokeLinejoin="round"
       strokeLinecap="round"
     >
       <defs>
-        <linearGradient id="office-wall-depth" x2="1" y2="1">
-          <stop stopColor="var(--office-paper)" />
+        <radialGradient id="office-wall-depth" cx="30%" cy="20%" r="95%">
+          <stop stopColor="var(--office-wall-light)" />
           <stop offset="0.65" stopColor="var(--office-wall)" />
           <stop offset="1" stopColor="var(--office-floor)" />
-        </linearGradient>
+        </radialGradient>
         <linearGradient id="office-desk-depth" x2="0" y2="1">
           <stop stopColor="var(--office-wood-light)" />
           <stop offset="0.7" stopColor="var(--office-wood)" />
           <stop offset="1" stopColor="var(--office-wood-dark)" />
+        </linearGradient>
+        <linearGradient id="office-screen-depth" x2="1" y2="1">
+          <stop stopColor="var(--office-chair-line)" />
+          <stop offset="1" stopColor="var(--office-screen)" />
+        </linearGradient>
+        <linearGradient id="office-cork-depth" x2="1" y2="1">
+          <stop stopColor="var(--office-wood-light)" />
+          <stop offset="1" stopColor="var(--office-cork)" />
         </linearGradient>
         <pattern
           id="office-chair-mesh"
@@ -92,7 +100,7 @@ export function OfficeBackground(): JSX.Element {
       <path d="M0 477H1200V800H0Z" fill="var(--office-floor)" stroke="none" />
       <path d="M0 482H1200" stroke="var(--office-wood-dark)" />
       <path d="M58 104L329 116V379L58 365Z" fill="var(--office-wood)" />
-      <path d="M69 115L317 127V365L69 352Z" fill="var(--office-cork)" />
+      <path d="M69 115L317 127V365L69 352Z" fill="url(#office-cork-depth)" />
       <g fill="var(--office-paper)">
         <path d="M255 149L299 151V214L255 213Z" />
         <path d="M97 276L159 272V334L97 338Z" />
@@ -202,7 +210,7 @@ export function OfficeBackground(): JSX.Element {
       <path d="M782 124L1097 105L1114 372L794 389Z" fill="var(--office-ink)" />
       <path
         d="M793 135L1085 118L1101 359L805 376Z"
-        fill="var(--office-screen)"
+        fill="url(#office-screen-depth)"
         stroke="var(--office-blue)"
       />
       <path d="M929 382L943 450H1011L981 379" fill="var(--office-chair)" />
@@ -274,7 +282,7 @@ export function OfficeBackground(): JSX.Element {
         fill="none"
         stroke="var(--office-wood-dark)"
         strokeWidth="2"
-        opacity="0.5"
+        opacity="0.22"
       />
       <path d="M82 773V800M1117 736V800" strokeWidth="24" />
       <ellipse
@@ -442,6 +450,15 @@ export function OfficeLaptop(): JSX.Element {
           <stop offset="1" stopColor="var(--office-laptop)" />
         </linearGradient>
       </defs>
+      <ellipse
+        cx="766"
+        cy="639"
+        rx="208"
+        ry="24"
+        fill="var(--office-ink)"
+        stroke="none"
+        opacity="0.1"
+      />
       <path
         d="M612 414L959 389Q978 388 974 411L941 612Q939 627 919 631L582 659Q565 660 569 642L604 430Z"
         fill="var(--office-metal)"
@@ -586,7 +603,7 @@ export function OfficeObject({
           />
           <path
             d="M26 37H121L114 150Q78 177 32 149Z"
-            fill="var(--office-teal)"
+            fill="url(#office-mug-depth)"
           />
           <path
             d="M38 55L44 141"
@@ -728,10 +745,19 @@ export function OfficeObject({
       aria-hidden="true"
       focusable="false"
       stroke="var(--office-ink)"
-      strokeWidth="3"
+      strokeWidth="1.8"
       strokeLinejoin="round"
       strokeLinecap="round"
     >
+      {kind === "coffee" && (
+        <defs>
+          <linearGradient id="office-mug-depth" x2="1" y2="0">
+            <stop stopColor="var(--office-teal)" />
+            <stop offset="0.3" stopColor="var(--office-cloud)" />
+            <stop offset="1" stopColor="var(--office-teal)" />
+          </linearGradient>
+        </defs>
+      )}
       <g className={styles.objectDrawing}>{artwork}</g>
     </svg>
   );

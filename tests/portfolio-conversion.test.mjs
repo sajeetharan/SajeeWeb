@@ -16,7 +16,7 @@ async function loadTypeScript(file) {
   );
 }
 
-test("the simplified homepage keeps direct work and mentoring paths", async () => {
+test("the homepage pairs the introduction with one desk before the selected work", async () => {
   const html = await readFile("build/index.html", "utf8");
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
@@ -29,7 +29,7 @@ test("the simplified homepage keeps direct work and mentoring paths", async () =
   assert.doesNotMatch(main, /Nine moods, one developer|data-portrait-/);
   assert.match(main, /data-mentoring-source="homepage"/);
   assert.match(html, /id="work"[^>]*href="\/projects"/);
-  assert.match(main, /Featured projects/);
+  assert.match(main, /Selected projects/);
   assert.match(main, /href="#featured-projects"/);
   const introduction = main
     .match(/<h1\b[\s\S]*?<\/header>/)?.[0]
@@ -42,60 +42,92 @@ test("the simplified homepage keeps direct work and mentoring paths", async () =
   for (const [url, label] of [
     ["#featured-projects", "View projects"],
     ["/blogs", "Read articles"],
-    ["/talks", "Watch talks"],
   ]) {
     assert.match(actions, new RegExp(`<a\\b[^>]*href="${url}"[^>]*>${label}`));
   }
+  assert.equal((actions.match(/<a\b/g) ?? []).length, 2);
   assert.match(main, /id="mentoring-title">Happy to help<\/h2>/);
   assert.doesNotMatch(html, />Get Mentored</);
   assert.doesNotMatch(introduction, /Microsoft MVP|Google Developer Expert/);
   assert.match(main, /<h2\b[^>]*id="featured-projects"/);
   assert.ok(
-    main.indexOf("<h1>") < main.indexOf('data-developer-desk="true"'),
-    "professional introduction and actions must precede the optional office",
+    main.indexOf('data-developer-desk="true"') <
+      main.indexOf('id="featured-projects"') &&
+      main.indexOf('id="featured-projects"') <
+        main.indexOf('id="writing-title"'),
+    "the hero desk must precede projects, followed by selected writing",
   );
   assert.ok(
     main.indexOf('aria-label="Browse my work"') <
       main.indexOf('aria-label="Social profiles"'),
   );
-  const contactActions = main.match(
-    /<nav\b[^>]*aria-label="Background and contact"[^>]*>[\s\S]*?<\/nav>/,
+  assert.match(main, /href="\/career">Professional background/);
+  const desk = main.match(/<details\b[^>]*>[\s\S]*?<\/details>/)?.[0];
+  assert.ok(desk);
+  assert.doesNotMatch(desk.match(/<details\b[^>]*>/)[0], /\bopen\b/);
+  assert.match(desk, /<summary>Explore my desk/);
+  assert.match(desk, /data-developer-desk="true"/);
+  const hero = main.match(/<header\b[^>]*id="about"[\s\S]*?<\/header>/)?.[0];
+  assert.ok(hero);
+  assert.ok(hero.includes(desk), "the desk belongs beside the introduction");
+  assert.equal((main.match(/data-developer-desk="true"/g) ?? []).length, 1);
+  assert.doesNotMatch(hero, /wearedevelopers-india-2026-on-stage\.jpg/);
+  const writingSection = main.match(
+    /<section\b[^>]*aria-labelledby="writing-title"[\s\S]*?<\/section>/,
   )?.[0];
-  assert.ok(contactActions);
-  assert.match(contactActions, /href="\/career">Professional background<\/a>/);
-  assert.match(contactActions, /href="\/contact">Ask a question<\/a>/);
-  assert.ok(
-    main.indexOf("Featured projects") < main.indexOf("Writing &amp; talks"),
-  );
-  assert.doesNotMatch(main, /data-line-portrait|data-drawing-path|<details\b/);
+  assert.ok(writingSection);
+  assert.match(writingSection, /wearedevelopers-india-2026-on-stage\.jpg/);
+  assert.doesNotMatch(main, /data-line-portrait|data-drawing-path/);
   assert.doesNotMatch(main, /&amp;nearr;|&nearr;/);
   assert.doesNotMatch(html, /id="collaborate"/);
 });
 
-test("homepage mentoring news renders sourced excerpts with accessible rotation controls", async () => {
-  const { officeTestimonials } = await loadTypeScript("src/data/mentoring.ts");
+test("homepage prioritizes technical evidence and selected content, not rotating testimonials", async () => {
   const html = await readFile("build/index.html", "utf8");
-  const news = html.match(
-    /<section\b[^>]*data-desk-reviews[^>]*>[\s\S]*?<\/section>/,
-  )?.[0];
-  assert.ok(news);
-  const entries = [
-    ...news.matchAll(
-      /<figure\b[^>]*data-review-id="([^"]+)"[^>]*>([\s\S]*?)<\/figure>/g,
+  const { projects } = JSON.parse(
+    await readFile("static/profile.json", "utf8"),
+  );
+  assert.doesNotMatch(html, /src="\[object Object\]"/);
+  const cards = [
+    ...html.matchAll(
+      /<article\b[^>]*data-portfolio-project="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g,
     ),
   ];
-  assert.equal(entries.length, officeTestimonials.length);
-  assert.equal(new Set(entries.map(([, id]) => id)).size, entries.length);
-  for (const item of officeTestimonials) {
-    const entry = entries.find(([, id]) => id === item.id);
-    assert.ok(entry, item.id);
-    assert.ok(entry[2].includes(item.quote), item.id);
+  assert.equal(cards.length, 3);
+  for (const [, id, card] of cards) {
+    const project = projects.find((project) => project.id === id);
+    assert.ok(project);
+    assert.match(card, /<dt>My contribution<\/dt>/);
+    assert.match(card, /<dt>What shipped<\/dt>/);
+    assert.ok(card.includes(project.contribution));
+    assert.ok(card.includes(project.outcome));
+    assert.match(card, /A design decision/);
+    assert.match(card, /<figure\b/);
+    assert.match(card, /data-portfolio-action="source"/);
+    if (id !== "cosmos-mcp-toolkit")
+      assert.match(card, /data-portfolio-action="guide"/);
   }
-  assert.equal((news.match(/data-review-active="true"/g) || []).length, 1);
-  assert.match(news, /data-review-source="ADPList"/);
-  assert.match(news, /href="https:\/\/topmate\.io\/sajeetharan"/);
-  assert.match(news, /<div\b[^>]*aria-live="polite"/);
-  assert.match(news, /<button\b[^>]*aria-label="Next review"/);
+  assert.match(html, /href="#project-devglobe"/);
+  assert.match(cards[0][0], /id="project-devglobe"/);
+  assert.match(cards[0][2], /data-portfolio-action="demo"/);
+  const writing = [
+    ...html.matchAll(
+      /<article\b[^>]*data-selected-writing="true"[^>]*>([\s\S]*?)<\/article>/g,
+    ),
+  ];
+  assert.equal(writing.length, 3);
+  for (const [, article] of writing) {
+    const href = article.match(/href="(\/blogs\/[^"]+)"/)?.[1];
+    assert.ok(href);
+    assert.match(article, /<time datetime="\d{4}-\d{2}-\d{2}">/);
+    const destination = await readFile(`build${href}/index.html`, "utf8");
+    assert.match(destination, /<h1\b/);
+  }
+  assert.match(
+    html,
+    /href="https:\/\/www\.wearedevelopers\.com\/videos\/100652-teaching-ai-coding-agents-to-build-it-right-the-first-time"/,
+  );
+  assert.doesNotMatch(html, /data-desk-reviews|Office section shortcuts/);
 });
 
 test("featured project evidence is shared and crawlable with explicit source actions", async () => {

@@ -1,24 +1,25 @@
 .desk {
-  --office-ink: #292a3b;
-  --office-wall: #fbefd9;
-  --office-floor: #e8d5b8;
-  --office-paper: #fff9eb;
-  --office-wood: #d3a070;
-  --office-wood-light: #eac493;
-  --office-wood-dark: #ac754d;
-  --office-cork: #dfb887;
-  --office-blue: #6fa7c0;
-  --office-teal: #70b9b8;
-  --office-cloud: #c6eeea;
-  --office-coral: #d78972;
-  --office-gold: #efc269;
-  --office-lilac: #ae8ba8;
-  --office-leaf: #6e9670;
-  --office-screen: #365571;
-  --office-chair: #484d58;
-  --office-chair-line: #606670;
-  --office-metal: #c8c8c5;
-  --office-laptop: #b4b8bd;
+  --office-ink: #343b46;
+  --office-wall-light: #fcfcfd;
+  --office-wall: #edf0f4;
+  --office-floor: #d8dee6;
+  --office-paper: #fcfcfd;
+  --office-wood: #b8aea2;
+  --office-wood-light: #d4cbc0;
+  --office-wood-dark: #847b70;
+  --office-cork: #bcc5d0;
+  --office-blue: #668ce0;
+  --office-teal: #7e9f9e;
+  --office-cloud: #dce5ef;
+  --office-coral: #bb9187;
+  --office-gold: #b4a47c;
+  --office-lilac: #9a9db7;
+  --office-leaf: #7d9589;
+  --office-screen: #253144;
+  --office-chair: #424852;
+  --office-chair-line: #5c6572;
+  --office-metal: #c6ccd4;
+  --office-laptop: #a7b1be;
   --office-coffee: #694632;
   --office-shirt: #848487;
   --office-shirt-shadow: #707174;
@@ -29,63 +30,33 @@
   --office-hair: #29292e;
   --office-hair-light: #43424b;
   width: 100%;
+
+  [data-theme="dark"] & {
+    --office-wall-light: #455269;
+    --office-wall: #283342;
+    --office-floor: #1d2634;
+    --office-wood: #8e857b;
+    --office-wood-light: #a99f93;
+    --office-wood-dark: #6e665e;
+    --office-cork: #7c8b9e;
+    --office-screen: #172338;
+    --office-chair: #252c35;
+    --office-chair-line: #525e6b;
+  }
 }
 
 .desk .exploreHint {
-  margin: 0 0 0.25rem;
-  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.75rem;
   line-height: 1.5;
-}
-
-.shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--ifm-color-emphasis-300);
-    border-radius: 0.4rem;
-    background: var(--ifm-background-surface-color);
-    color: var(--ifm-color-primary-dark);
-    font-size: 0.85rem;
-    font-weight: 650;
-    text-decoration: underline;
-
-    &:hover {
-      background: var(--ifm-color-emphasis-100);
-      border-color: var(--ifm-color-primary);
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--ifm-color-primary);
-      outline-offset: 2px;
-    }
-  }
-}
-
-@media (max-width: 900px) {
-  .shortcuts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    a {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-  }
 }
 
 .scene {
   position: relative;
   container-type: inline-size;
   overflow: visible;
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   aspect-ratio: 3 / 2;
   --character-play-state: paused;
 
@@ -123,6 +94,18 @@
 
 .characterPose {
   transition: opacity 180ms ease-in-out;
+}
+
+.character {
+  filter: drop-shadow(
+    0 3px 4px color-mix(in srgb, var(--office-ink) 18%, transparent)
+  );
+}
+
+.illustration [data-office-award] {
+  filter: drop-shadow(
+    0 3px 4px color-mix(in srgb, var(--office-ink) 12%, transparent)
+  );
 }
 
 .portraitTrigger {
@@ -211,6 +194,7 @@
   &:hover .clickCue,
   &:focus-visible .clickCue {
     background: var(--office-gold);
+    opacity: 1;
     transform: translate(1px, -1px);
   }
 
@@ -364,12 +348,13 @@
   right: 0;
   display: grid;
   place-items: center;
-  width: clamp(14px, 3cqw, 20px);
-  height: clamp(14px, 3cqw, 20px);
-  border: 1px solid var(--office-ink);
+  width: clamp(14px, 2.5cqw, 18px);
+  height: clamp(14px, 2.5cqw, 18px);
+  border: 1px solid var(--office-wood-dark);
   border-radius: 50%;
   background: var(--office-paper);
   color: var(--office-ink);
+  opacity: 0.8;
   pointer-events: none;
   transition: transform 150ms ease-out;
 
@@ -403,7 +388,7 @@
 .wallNote {
   fill: var(--office-ink);
   stroke: none;
-  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-family: var(--ifm-font-family-base);
   font-size: 30px;
   font-weight: 700;
   text-anchor: middle;
@@ -423,11 +408,11 @@
   max-width: 150px;
   padding: 3px 6px;
   border: 1px solid var(--office-wood-dark);
-  border-radius: 0.4rem;
+  border-radius: 0.2rem;
   background: var(--office-paper);
   color: var(--office-ink);
   font-size: clamp(12px, 1.5cqw, 14px);
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.25;
   text-align: center;
   pointer-events: auto;
@@ -440,7 +425,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 .motionToggle {
@@ -448,16 +433,16 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-width: 168px;
+  min-width: 148px;
   min-height: 44px;
   margin-left: auto;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 0.4rem;
-  background: var(--ifm-background-color);
+  border-radius: 0.2rem;
+  background: transparent;
   color: var(--ifm-font-color-base);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   cursor: pointer;
 
   &:hover:not(:disabled) {
@@ -477,142 +462,11 @@
 
 .phaseCaption {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
-.newsBanner {
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-top: 3px solid var(--ifm-color-primary);
-  border-radius: 0.75rem;
-  background: var(--ifm-background-surface-color);
-  text-align: left;
-
-  .newsHeading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0;
-    color: var(--ifm-font-color-base);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-
-    span {
-      font-weight: 500;
-      letter-spacing: normal;
-      text-transform: none;
-    }
-  }
-
-  .reviewQuote {
-    margin: 0 0 0.35rem;
-    padding: 0;
-    border: 0;
-
-    p {
-      margin: 0;
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-  }
-}
-
-.reviewStack {
-  display: grid;
-  margin: 0.65rem 0;
-}
-
-.reviewEntry {
-  grid-area: 1 / 1;
-  min-width: 0;
-  margin: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 450ms ease-in-out,
-    visibility 450ms step-end;
-
-  &[data-review-active="true"] {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 450ms ease-in-out,
-      visibility 0ms;
-  }
-
-  figcaption {
-    color: var(--ifm-color-emphasis-700);
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
-}
-
-.newsFooter,
-.reviewControls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.newsFooter {
-  justify-content: space-between;
-  flex-wrap: wrap;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--ifm-color-primary-dark);
-    font-size: 0.75rem;
-    text-decoration: underline;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--ifm-color-primary-darker);
-    }
-  }
-}
-
-.reviewControls {
-  margin-left: auto;
-  font-size: 0.75rem;
-
-  > span {
-    min-width: 5ch;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-  }
-
-  button {
-    display: grid;
-    place-items: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0.5rem;
-    border: 1px solid var(--ifm-color-emphasis-300);
-    border-radius: 0.4rem;
-    background: var(--ifm-background-color);
-    color: var(--ifm-font-color-base);
-    cursor: pointer;
-
-    &:hover {
-      border-color: var(--ifm-color-primary);
-    }
-
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-    }
-  }
-}
-
-.motionToggle svg,
-.reviewControls svg {
+.motionToggle svg {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
@@ -846,11 +700,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reviewEntry,
-  .reviewEntry[data-review-active] {
-    transition: none;
-  }
-
   .scene,
   .scene[data-character-phase] {
     .characterPose,

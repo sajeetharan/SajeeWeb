@@ -11,34 +11,34 @@ h5 {
 
 /* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #c2410c;
-  --ifm-color-primary-dark: #ad390b;
-  --ifm-color-primary-darker: #9a3412;
-  --ifm-color-primary-darkest: #7c2d12;
-  --ifm-color-primary-light: #c7460f;
-  --ifm-color-primary-lighter: #ca4810;
-  --ifm-color-primary-lightest: #ce4c13;
+  --ifm-color-primary: #2563eb;
+  --ifm-color-primary-dark: #1d4ed8;
+  --ifm-color-primary-darker: #1e40af;
+  --ifm-color-primary-darkest: #1e3a8a;
+  --ifm-color-primary-light: #3b70ee;
+  --ifm-color-primary-lighter: #5d88f2;
+  --ifm-color-primary-lightest: #85a6f6;
 
-  --ifm-color-secondary-accent: #9a3412;
-  --ifm-background-color: #fffaf2;
-  --ifm-background-surface-color: #f5ede2;
-  --ifm-font-color-base: #292522;
+  --ifm-color-secondary-accent: #1d4ed8;
+  --ifm-background-color: #fafafa;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: #18181b;
   --ifm-color-content: var(--ifm-font-color-base);
   --ifm-color-content-secondary: var(--ifm-color-emphasis-600);
-  --ifm-color-emphasis-100: #f5ede2;
-  --ifm-color-emphasis-200: #e9ded0;
-  --ifm-color-emphasis-300: #d8cbbd;
-  --ifm-color-emphasis-400: #b9a694;
-  --ifm-color-emphasis-500: #8e7966;
-  --ifm-color-emphasis-600: #665c54;
-  --ifm-color-emphasis-700: #554a41;
-  --ifm-color-emphasis-800: #40372f;
-  --ifm-color-emphasis-900: #292522;
-  --site-accent-rgb: 194, 65, 12;
+  --ifm-color-emphasis-100: #f4f4f5;
+  --ifm-color-emphasis-200: #e4e4e7;
+  --ifm-color-emphasis-300: #d4d4d8;
+  --ifm-color-emphasis-400: #a1a1aa;
+  --ifm-color-emphasis-500: #71717a;
+  --ifm-color-emphasis-600: #52525b;
+  --ifm-color-emphasis-700: #3f3f46;
+  --ifm-color-emphasis-800: #27272a;
+  --ifm-color-emphasis-900: #18181b;
+  --site-accent-rgb: 37, 99, 235;
   --site-on-accent: #ffffff;
-  --site-ink: #292522;
-  --site-on-ink: #fff4e6;
-  --site-accent-on-ink: #ffb073;
+  --site-ink: #18181b;
+  --site-on-ink: #fafafa;
+  --site-accent-on-ink: #8ab4ff;
 
   --ifm-code-font-size: 95%;
   --ifm-font-family-base: "Inter", sans-serif;
@@ -64,32 +64,32 @@ h5 {
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 :root[data-theme="dark"] {
-  --ifm-color-primary: #ffb073;
-  --ifm-color-primary-dark: #ff9a4f;
-  --ifm-color-primary-darker: #fb923c;
-  --ifm-color-primary-darkest: #f97316;
-  --ifm-color-primary-light: #ffc294;
-  --ifm-color-primary-lighter: #ffd3b3;
-  --ifm-color-primary-lightest: #ffe4cf;
-  --ifm-color-secondary-accent: #ffc294;
-  --ifm-font-color-base: #fff4e6;
-  --ifm-color-emphasis-100: #232529;
-  --ifm-color-emphasis-200: #34373d;
-  --ifm-color-emphasis-300: #4a4e56;
-  --ifm-color-emphasis-400: #70757f;
-  --ifm-color-emphasis-500: #969ba5;
-  --ifm-color-emphasis-600: #b4b8c0;
-  --ifm-color-emphasis-700: #ced1d7;
-  --ifm-color-emphasis-800: #e6e8ec;
-  --ifm-color-emphasis-900: #fff4e6;
-  --site-accent-rgb: 255, 176, 115;
-  --site-on-accent: #191a1d;
+  --ifm-color-primary: #8ab4ff;
+  --ifm-color-primary-dark: #6b9bff;
+  --ifm-color-primary-darker: #568cf5;
+  --ifm-color-primary-darkest: #3b75ed;
+  --ifm-color-primary-light: #a5c5ff;
+  --ifm-color-primary-lighter: #bfd6ff;
+  --ifm-color-primary-lightest: #dae7ff;
+  --ifm-color-secondary-accent: #a5c5ff;
+  --ifm-font-color-base: #f4f4f5;
+  --ifm-color-emphasis-100: #1c1c20;
+  --ifm-color-emphasis-200: #2b2b31;
+  --ifm-color-emphasis-300: #3f3f46;
+  --ifm-color-emphasis-400: #71717a;
+  --ifm-color-emphasis-500: #a1a1aa;
+  --ifm-color-emphasis-600: #b4b4bf;
+  --ifm-color-emphasis-700: #d4d4d8;
+  --ifm-color-emphasis-800: #e4e4e7;
+  --ifm-color-emphasis-900: #fafafa;
+  --site-accent-rgb: 138, 180, 255;
+  --site-on-accent: #111113;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
 html[data-theme="dark"] {
-  --ifm-background-color: #191a1d;
-  --ifm-background-surface-color: #232529;
+  --ifm-background-color: #111113;
+  --ifm-background-surface-color: #1c1c20;
 
   .navbar {
     border-bottom: 1px solid var(--ifm-color-emphasis-200);

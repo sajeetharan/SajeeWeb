@@ -194,7 +194,7 @@ const config: Config = {
     },
     navbar: {
       hideOnScroll: false,
-      title: "I help Developers build what's next",
+      title: "Sajeetharan",
       logo: {
         alt: "Sajeetharan's Logo",
         src: "img/logo-sketch-96.webp",
@@ -202,18 +202,18 @@ const config: Config = {
         style: { borderRadius: "50%" },
       },
       items: [
-        { to: "/blogs", label: "Blogs", position: "left" },
-        { to: "/talks", label: "Talks", position: "left" },
         { to: "/projects", label: "Projects", position: "left" },
-        { to: "/awards", label: "Awards", position: "left" },
-        { to: "/mentored", label: "Happy to help", position: "left" },
-        { to: "/developers", label: "Developers", position: "left" },
+        { to: "/blogs", label: "Writing", position: "left" },
+        { to: "/talks", label: "Talks", position: "left" },
+        { to: "/career", label: "About", position: "left" },
         {
           type: "dropdown",
           label: "More",
           position: "right",
           items: [
-            { to: "/career", label: "About me" },
+            { to: "/awards", label: "Awards" },
+            { to: "/mentored", label: "Happy to help" },
+            { to: "/developers", label: "Developers" },
             { to: "/contact", label: "Contact" },
             { to: "/hire-me", label: "Hire Me" },
           ],

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "@docusaurus/Link";
 import { socialProfiles } from "../NavbarSocialLinks";
-import { officeTestimonials } from "../../data/mentoring";
 import {
   OfficeBackground,
   OfficeCharacter,
@@ -70,13 +69,7 @@ export function DeveloperDesk(): JSX.Element {
   const [portraitHovered, setPortraitHovered] = useState(false);
   const [portraitPlaying, setPortraitPlaying] = useState(false);
   const [phase, setPhase] = useState<keyof typeof phases>("tab");
-  const [reviewIndex, setReviewIndex] = useState(0);
-  const [reviewsVisible, setReviewsVisible] = useState(false);
-  const [reviewsHovered, setReviewsHovered] = useState(false);
-  const [reviewsFocused, setReviewsFocused] = useState(false);
-  const [reviewsPaused, setReviewsPaused] = useState(false);
   const scene = useRef<HTMLDivElement>(null);
-  const news = useRef<HTMLElement>(null);
   const running =
     !reducedMotion &&
     visible &&
@@ -88,14 +81,6 @@ export function DeveloperDesk(): JSX.Element {
     setPortraitPlaying(true);
     setPhase("think");
   };
-  const review = officeTestimonials[reviewIndex];
-  const reviewsRunning =
-    !reducedMotion &&
-    reviewsVisible &&
-    tabVisible &&
-    !reviewsHovered &&
-    !reviewsFocused &&
-    !reviewsPaused;
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -117,14 +102,11 @@ export function DeveloperDesk(): JSX.Element {
       (entries) => {
         for (const entry of entries) {
           if (entry.target === scene.current) setVisible(entry.isIntersecting);
-          if (entry.target === news.current)
-            setReviewsVisible(entry.isIntersecting);
         }
       },
       { threshold: 0.1 },
     );
     if (scene.current) observer.observe(scene.current);
-    if (news.current) observer.observe(news.current);
     const syncVisibility = () => setTabVisible(!document.hidden);
     syncVisibility();
     document.addEventListener("visibilitychange", syncVisibility);
@@ -147,30 +129,11 @@ export function DeveloperDesk(): JSX.Element {
     if (!portraitHovered && !portraitPlaying) setPhase("tab");
   }, [portraitHovered, portraitPlaying]);
 
-  useEffect(() => {
-    if (!reviewsRunning) return;
-    const timer = window.setTimeout(
-      () =>
-        setReviewIndex((current) => (current + 1) % officeTestimonials.length),
-      6000,
-    );
-    return () => window.clearTimeout(timer);
-  }, [reviewsRunning, reviewIndex]);
-
   return (
     <div className={styles.desk} data-developer-desk>
       <p className={styles.exploreHint} data-desk-explore-hint>
-        Explore the labeled objects, or use these shortcuts.
+        Explore my desk. Every labeled object is a link.
       </p>
-      <nav className={styles.shortcuts} aria-label="Office section shortcuts">
-        {objects
-          .filter((object) => object.route.startsWith("/"))
-          .map((object) => (
-            <Link key={object.kind} to={object.route}>
-              {object.label}
-            </Link>
-          ))}
-      </nav>
       <div
         id="developer-desk-scene"
         ref={scene}
@@ -274,96 +237,6 @@ export function DeveloperDesk(): JSX.Element {
               : "Play animation"}
         </button>
       </div>
-      <section
-        ref={news}
-        className={styles.newsBanner}
-        data-desk-reviews
-        data-review-motion={reviewsRunning ? "running" : "paused"}
-        aria-label="Feedback from past conversations"
-        onPointerEnter={(event) => {
-          if (event.pointerType !== "touch") setReviewsHovered(true);
-        }}
-        onPointerLeave={() => setReviewsHovered(false)}
-        onFocusCapture={() => setReviewsFocused(true)}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setReviewsFocused(false);
-          }
-        }}
-      >
-        <p className={styles.newsHeading}>
-          From past conversations <span>{review.source}</span>
-        </p>
-        <div
-          className={styles.reviewStack}
-          aria-live={reviewsRunning ? "off" : "polite"}
-          aria-atomic="true"
-        >
-          {officeTestimonials.map((item, index) => (
-            <figure
-              key={item.id}
-              className={styles.reviewEntry}
-              data-review-id={item.id}
-              data-review-source={item.source}
-              data-review-active={index === reviewIndex}
-              aria-hidden={index !== reviewIndex}
-            >
-              <blockquote className={styles.reviewQuote}>
-                <p>{item.quote}</p>
-              </blockquote>
-              <figcaption>{item.author || "Review excerpt"}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className={styles.newsFooter}>
-          <a
-            href={review.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Read original ${review.source} reviews (opens in a new tab)`}
-          >
-            Read reviews
-          </a>
-          <div className={styles.reviewControls}>
-            <span>
-              {reviewIndex + 1}/{officeTestimonials.length}
-            </span>
-            <button
-              type="button"
-              disabled={reducedMotion}
-              aria-label={
-                reducedMotion
-                  ? "Review rotation disabled by reduced motion"
-                  : reviewsPaused
-                    ? "Resume reviews"
-                    : "Pause reviews"
-              }
-              onClick={() => setReviewsPaused((current) => !current)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                {reviewsPaused ? (
-                  <path d="M8 5L19 12L8 19Z" />
-                ) : (
-                  <path d="M8 5V19M16 5V19" />
-                )}
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Next review"
-              onClick={() =>
-                setReviewIndex(
-                  (current) => (current + 1) % officeTestimonials.length,
-                )
-              }
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M5 12H19M13 6L19 12L13 18" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

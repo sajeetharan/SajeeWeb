@@ -112,25 +112,41 @@ from generated Markdown so global contact prompts do not pollute article exports
 
 ### Homepage navigation and events
 
-The site uses warm ivory surfaces, ink text, and burnt-orange accents, with
-neutral charcoal surfaces, cool-gray secondary text, and apricot accents in dark mode.
-Cream headings keep the dark palette warm. Shared theme tokens live in
+The site uses off-white surfaces, graphite text, and cobalt-blue accents, with
+charcoal surfaces, cool-gray secondary text, and lighter blue accents in dark mode.
+Button text switches from white to graphite to maintain contrast. Shared theme tokens live in
 `src/css/custom.scss`; homepage highlights and blog controls use those tokens
 rather than hard-coded cyan. Existing browser-tab artwork is unchanged.
 
-The landing page in `src/pages/index.tsx` leads with the professional
-introduction and explicit Projects, Articles, and Talks actions before the
-optional office, including in mobile reading and keyboard order. Professional
-background and Ask a question text links appear before social icons.
+The landing page in `src/pages/index.tsx` uses an editorial, work-first layout.
+The introduction pairs the interactive desk with one primary Projects action
+and a quieter Articles link. Three selected projects follow, with a real
+DevGlobe screenshot or labeled architecture sketches, contribution details,
+design decisions, explicit "My contribution" and "What shipped" facts, and source,
+demo, and build-note links where available. Contribution and outcome text stays
+shared with the professional profile rather than inventing adoption metrics.
+The introduction describes developer experience and agent-native product work,
+including AI agents, reusable skills, MCP integrations, and developer workflows.
+Three dated article selections and a conference recording, paired with a real
+on-stage photograph, make writing and speaking discoverable without loading
+embeds or external thumbnails.
+Update these curated selections in `src/pages/index.tsx`, keeping dates,
+destinations, and project notes aligned with the linked material.
+The desk sits beside the introduction above 900px and opens automatically.
+At 900px and below, it follows the introduction in a compact, initially closed
+"Explore my desk" disclosure. A media-query listener updates its native open
+state when crossing the breakpoint, without duplicating the scene or its IDs.
+Without JavaScript the disclosure stays manually operable at every width.
+The background section follows the selected projects, articles, and talk.
 The Happy to help section leads with the free, self-guided PM checklist and
 offers a separate Talk through a question link, rather than a mentoring pitch.
 Its browser and social-sharing title use the full name, Sajeetharan Sinnathurai;
 the visible greeting retains Sajee, while the navbar title beside the portrait
-reads "I help Developers build what's next".
+reads "Sajeetharan".
 Compact GitHub, LinkedIn, X/Twitter, and email icons sit below the introduction
 for quick contact, reusing the existing social-link component with accessible
 names and 44px targets. Text contact links remain near the bottom.
-Three featured projects provide work evidence on the landing page; projects
+Three selected projects provide work evidence on the landing page; projects
 also remain accessible from Projects in the navbar and Work in the compact footer. The footer also links to the career
 profile, contact, topics, and privacy. The existing `#about`, `#work`, `#talks`,
 `#mentoring`, and `#connect` targets remain available.
@@ -148,12 +164,10 @@ focusing it plays an independent reaction: the note flutters, books bounce,
 microphone swings, mug tilts with rising steam, trophy rocks and sparkles,
 robot wiggles and blinks, GitHub sticker bounces, and Instagram photo sways.
 Link targets stay fixed while their artwork moves.
-The scene remains interactive at every screen size. A short, persistent hint
-and direct section shortcuts above the room make navigation discoverable
-without guessing which objects are links. Shortcuts reuse the room's internal
-destinations (Blogs, Talks, Happy to help, Awards, Projects, and Developers)
-and become a two-column grid on mobile, with 44px targets and keyboard focus
-outlines. They work without JavaScript or hover.
+The scene remains interactive at every screen size when the disclosure is open.
+A short hint explains that labeled objects are links. Persistent labels,
+44px targets, and keyboard focus outlines make the objects usable without
+JavaScript or hover. There is no duplicate shortcut grid above the room.
 "My Projects" is written on a pinned wall note and links to Projects.
 The books, microphone, mug, trophy, and robot link to Blogs, Talks, Happy to help,
 Awards, and Developers. An official GitHub logo sticker on the laptop links
@@ -171,19 +185,19 @@ The character depicts AI-assisted coding in a 12.8-second pose loop:
 pressing Tab, thinking, frustration, an annoyed laptop tap, praying,
 relief, and a hands-up celebration.
 These are generated photographic poses with short crossfades, not continuous video.
-The whole character uses consistently shaded, photo-referenced illustrations,
-including natural clothing folds, connected arms, and joined prayer hands.
+The character uses photographic portrait assets, retaining the original
+clothing detail and printed branding rather than replacing them with line art.
 Seven registered transparent WebP poses in `static/img/office-character` keep
 the face, shoulders, and torso aligned and crossfade over 180ms.
 The lower body in every pose is clipped to the desktop's shared back edge,
 including during crossfades; the keyboard hand can extend onto the desktop.
 The Tab key
-animates during the keyboard pose and is positioned under the illustrated
+animates during the keyboard pose and is positioned under the portrait's
 index finger. The room does not move. The portrait starts still: hovering over
 the head or body runs the loop until the pointer leaves; clicking, tapping,
 or activating the keyboard-accessible portrait button plays one cycle.
 A labeled Play/Pause animation button below the desk provides an alternative
-control without disabling navigation or pausing the separate reviews.
+control without disabling navigation.
 Office objects react only to hover or focus, with no automatic invitations.
 The loop stops outside
 the viewport or in a hidden tab. Reduced
@@ -199,8 +213,13 @@ light and dark themes.
 Portrait images use content-hashed build URLs so changes do not reuse cached
 plain-shirt images after deployment.
 The office illustration remains visible in full rather than becoming a photo
-card. Material gradients on the wall, desk, and laptop, softer outlines, and
-subtle object shadows bring the illustrated room closer to the shaded portrait.
+card. A restrained slate, cobalt, sage, and ash-wood palette, softer
+linework, and consistent sans-serif labels bring the room closer to the real
+portrait and the surrounding editorial interface. Material gradients on the wall,
+desk, monitor, mug, and laptop, plus subtle contact shadows, give the illustration
+depth without tinting, filtering the colors, or replacing the portrait photographs.
+The illustrated wall and furniture adapt to dark mode independently of the
+unchanged portrait assets; the room and interface share the same cool-neutral direction.
 Reduced motion disables pose transitions, the key press, and object animations;
 keyboard focus outlines remain visible.
 The portrait wears a four-color Microsoft chest print and the AI-coding quote
@@ -211,38 +230,31 @@ The wall displays framed photographs of the actual Microsoft MVP award
 (2017-2019) and Google Developer Expert recognition (2018-present), reusing the optimized
 images from `static/img/awards/thumbnails`. These are background artwork;
 the trophy still provides the existing Awards navigation.
-A compact "From past conversations" banner below the desk shows 14 short review excerpts
-verified on the public Topmate and ADPList profiles on 2026-11-23, stored in
-`src/data/mentoring.ts`. Each entry retains its platform, public source URL,
-and author when displayed by the source. The original curated Topmate pair
-on the mentoring page stays unchanged. The banner crossfades every six seconds,
-with manual next and pause controls for reviews only. Hover, keyboard focus,
-hidden tabs, and leaving the viewport suspend rotation.
-Reduced motion disables automatic rotation and fading. Overlaid grid entries
-reserve the tallest review's space so changing text does not move the page.
-It does not claim LinkedIn recommendations without verified excerpts.
+The homepage has no rotating review banner. The curated Topmate testimonials
+and original source links remain on the mentoring page; the historical review
+snapshot in `src/data/mentoring.ts` is retained.
 The photographic playground, line portrait, and greeting-eyes components remain available but are not
 mounted on the homepage.
 
-The shared navbar shows Blogs, Talks, Projects, Awards, Happy to help, and
-Developers directly, with About me, Contact, and Hire Me under More.
-The longer brand title wraps beside the logo, and mobile navigation retains
+The shared navbar shows Projects, Writing, Talks, and About directly, with
+Awards, Happy to help, Developers, Contact, and Hire Me under More.
+The compact brand title sits beside the logo, and mobile navigation retains
 the native menu. No routes were removed. Light mode is the default, with system
 preference and the theme toggle still supported; returning visitors retain
 their saved choice.
 
 ### Recruiter and collaborator paths
 
-The homepage pairs the office with a clear introduction and a labeled work
-navigation group: View projects, Read articles, and Watch talks. Projects use
-the primary filled button; articles and talks use outlined buttons with
-44px-minimum heights and visible keyboard focus. The introduction does not
+The homepage starts with a clear introduction and a labeled work navigation
+group: View projects and Read articles. Projects use the primary filled button;
+articles use a text link with a 44px-minimum height and visible keyboard focus.
+Talks are accessible from the navbar and the selected recording. The introduction does not
 repeat the award credentials under the greeting. The Happy to help section
 offers resources and conversation rather than a booking-first pitch; the
 existing `/mentored` route, service details, and booking links are preserved.
 The wall artwork and trophy link retain award discovery.
-Three featured project cards appear before Writing
-& talks, with descriptions and explicit source links drawn from the shared
+Three selected project stories appear before Writing
+& talks, with contribution details and explicit source links drawn from the shared
 profile data. The homepage retains direct links to projects and mentoring.
 Recruiter and collaborator details live on
 the career and Contact pages rather than adding more homepage sections.

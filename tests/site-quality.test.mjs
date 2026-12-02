@@ -3,19 +3,11 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import test from "node:test";
 import redirects from "../worker/blog-redirects.mjs";
 
-test("navigation restores all six headings and keeps secondary pages accessible", async () => {
+test("navigation prioritizes work and keeps secondary pages accessible", async () => {
   const html = await readFile("build/index.html", "utf8");
   const navbar = html.match(/<nav\b[^>]*aria-label="Main"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(navbar);
-  const labels = [
-    "Blogs",
-    "Talks",
-    "Projects",
-    "Awards",
-    "Happy to help",
-    "Developers",
-    "More",
-  ];
+  const labels = ["Projects", "Writing", "Talks", "About", "More"];
   let previous = -1;
   for (const label of labels) {
     const position = navbar.indexOf(`>${label}`);
@@ -52,10 +44,7 @@ test("homepage uses the full professional title and a friendly Sajee greeting", 
     /<meta\b(?=[^>]*property="og:title")(?=[^>]*content="Sajeetharan Sinnathurai")[^>]*>/,
   );
   assert.match(html, /<h1>Hi, I&#x27;m Sajee\.<\/h1>/);
-  assert.match(
-    html,
-    /class="navbar__title[^"]*">I help Developers build what&#x27;s next<\/b>/,
-  );
+  assert.match(html, /class="navbar__title[^"]*">Sajeetharan<\/b>/);
 });
 
 test("homepage introduction offers accessible social and email shortcuts", async () => {
@@ -250,7 +239,7 @@ test("simplified homepage keeps content and deep links in the main landmark", as
   }
 });
 
-test("the production theme includes ivory, ink, and accessible orange button colors", async () => {
+test("the production palette keeps text and accent controls readable in both themes", async () => {
   const files = await readdir("build/assets/css");
   const css = (
     await Promise.all(
@@ -259,23 +248,70 @@ test("the production theme includes ivory, ink, and accessible orange button col
         .map((file) => readFile(`build/assets/css/${file}`, "utf8")),
     )
   ).join("\n");
-  for (const token of [
-    "--ifm-background-color:#fffaf2",
-    "--ifm-background-color:#191a1d",
-    "--ifm-color-primary:#c2410c",
-    "--ifm-color-primary:#ffb073",
-    "--site-on-accent:#fff",
-    "--site-on-accent:#191a1d",
+  const tokensFor = (selector) =>
+    new Map(
+      [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter(([, selectors]) =>
+          selectors.replaceAll('"', "").split(",").includes(selector),
+        )
+        .flatMap(([, , declarations]) =>
+          [...declarations.matchAll(/(--[\w-]+):([^;}]+)/g)].map(
+            ([, name, value]) => [name, value],
+          ),
+        ),
+    );
+  const light = tokensFor(":root");
+  const darkOverrides = tokensFor(":root[data-theme=dark]");
+  const dark = new Map([
+    ...light,
+    ...tokensFor("html[data-theme=dark]"),
+    ...darkOverrides,
+  ]);
+  const luminance = (color) => {
+    assert.match(color, /^#(?:[\da-f]{3}|[\da-f]{6})$/i);
+    const hex = color.slice(1);
+    const full = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex;
+    return [0, 2, 4]
+      .map((offset) => {
+        const channel = parseInt(full.slice(offset, offset + 2), 16) / 255;
+        return channel <= 0.04045
+          ? channel / 12.92
+          : ((channel + 0.055) / 1.055) ** 2.4;
+      })
+      .reduce(
+        (sum, channel, i) => sum + channel * [0.2126, 0.7152, 0.0722][i],
+        0,
+      );
+  };
+  for (const [theme, tokens] of [
+    ["light", light],
+    ["dark", dark],
   ]) {
-    assert.ok(css.includes(token), `missing theme token: ${token}`);
+    for (const [background, foreground] of [
+      ["--ifm-background-color", "--ifm-font-color-base"],
+      ["--ifm-background-color", "--ifm-color-emphasis-600"],
+      ["--ifm-background-surface-color", "--ifm-color-emphasis-600"],
+      ["--ifm-background-color", "--ifm-color-primary"],
+      ["--ifm-color-primary", "--site-on-accent"],
+      ["--ifm-color-primary-dark", "--site-on-accent"],
+      ["--site-ink", "--site-on-ink"],
+      ["--site-ink", "--site-accent-on-ink"],
+    ]) {
+      const a = luminance(tokens.get(background));
+      const b = luminance(tokens.get(foreground));
+      const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      assert.ok(
+        contrast >= 4.5,
+        `${theme}: ${foreground} on ${background} has ${contrast.toFixed(2)}:1 contrast`,
+      );
+    }
   }
   assert.match(
     css,
     /\.button--primary:not\(\.button--outline\)\{--ifm-button-color:var\(--site-on-accent\)\}/,
   );
-  assert.match(
-    css,
-    /:root\[data-theme=(?:"dark"|dark)\]\{[^}]*--ifm-color-emphasis-600:#b4b8c0/,
+  assert.ok(
+    darkOverrides.has("--ifm-color-emphasis-600"),
     "dark neutral tokens must override Infima's :root[data-theme] defaults",
   );
 });

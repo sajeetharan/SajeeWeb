@@ -108,16 +108,20 @@ test("individual articles retain their SEO and crawlers can discover the sitemap
   );
 });
 
-test("homepage is meaningful without JavaScript", async () => {
+test("homepage work and selected articles are meaningful without JavaScript", async () => {
   const html = await readFile("build/index.html", "utf8");
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
   const projectCards =
     /<article\b[^>]*data-portfolio-project="[^"]*"[\s\S]*?<\/article>/g;
   assert.equal(main.match(projectCards)?.length, 3);
+  const selectedArticles =
+    /<article\b[^>]*data-selected-writing[^>]*>[\s\S]*?<\/article>/g;
+  assert.equal(main.match(selectedArticles)?.length, 3);
   const text = main
     .replace(projectCards, " ")
-    .replace(/<section\b[^>]*data-desk-reviews[^>]*>[\s\S]*?<\/section>/g, " ")
+    .replace(selectedArticles, " ")
+    .replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, " ")
     .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/g, " ")
     .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, " ")
     .replace(/<div\b[^>]*\shidden(?:="[^"]*")?[^>]*>[\s\S]*?<\/div>/gi, " ")
@@ -128,8 +132,8 @@ test("homepage is meaningful without JavaScript", async () => {
     .trim();
   assert.match(html, /<h1\b[^>]*>Hi, I&#x27;m Sajee\.<\/h1>/);
   assert.ok(
-    text.split(/\s+/).length <= 90,
-    `expected at most 90 overview prose words outside navigation, artwork, project cards, and reviews, got ${text.split(/\s+/).length}`,
+    text.split(/\s+/).length <= 250,
+    `expected at most 250 overview prose words outside navigation, selected content, and optional artwork, got ${text.split(/\s+/).length}`,
   );
   for (const phrase of ["Principal Product Manager", "Microsoft", "Writing"]) {
     assert.ok(text.includes(phrase), `missing visible content: ${phrase}`);
@@ -158,7 +162,7 @@ test("homepage mentoring stays concise and links to the full mentoring journey",
   assert.doesNotMatch(section, /<iframe\b/);
 });
 
-test("homepage preserves section targets with direct links instead of dense previews", async () => {
+test("homepage preserves section targets and keeps the optional desk collapsed", async () => {
   const html = await readFile("build/index.html", "utf8");
   assert.doesNotMatch(html, /<nav\b[^>]*aria-label="Homepage sections"/);
   for (const section of ["work", "mentoring", "talks", "about", "connect"]) {
@@ -169,7 +173,7 @@ test("homepage preserves section targets with direct links instead of dense prev
   assert.ok(main);
   assert.doesNotMatch(main, /opacity:0/);
   assert.match(main, /id="talks"[^>]*href="\/talks"/);
-  assert.doesNotMatch(main, /<iframe\b|mqdefault\.jpg|<details\b/);
+  assert.doesNotMatch(main, /<iframe\b|mqdefault\.jpg|<details\b[^>]*\bopen\b/);
 });
 
 test("Get Mentored lists Topmate-only booking links and the free checklist resource", async () => {

@@ -276,20 +276,13 @@ test("the office includes Microsoft branding and existing MVP and GDE award phot
   );
 });
 
-test("office navigation has persistent labels and direct shortcuts before the room", async () => {
+test("the optional office keeps persistent navigation labels without duplicate shortcuts", async () => {
   const html = await readFile("build/index.html", "utf8");
   assert.match(
     html,
-    /data-desk-explore-hint="true">Explore the labeled objects, or use these shortcuts\.<\/p>/,
+    /data-desk-explore-hint="true">Explore my desk\. Every labeled object is a link\.<\/p>/,
   );
-  const shortcuts = html.match(
-    /<nav\b[^>]*aria-label="Office section shortcuts"[^>]*>[\s\S]*?<\/nav>/,
-  )?.[0];
-  assert.ok(shortcuts, "sections must be reachable without exploring objects");
-  assert.ok(
-    html.indexOf(shortcuts) < html.indexOf('id="developer-desk-scene"'),
-  );
-  assert.equal((shortcuts.match(/<a\b/g) ?? []).length, 6);
+  assert.doesNotMatch(html, /aria-label="Office section shortcuts"/);
   const room = html.match(
     /<nav\b[^>]*aria-label="Explore my developer desk"[^>]*>[\s\S]*?<\/nav>/,
   )?.[0];
@@ -302,10 +295,6 @@ test("office navigation has persistent labels and direct shortcuts before the ro
     ["/projects", "Projects"],
     ["/developers", "Developers"],
   ]) {
-    assert.match(
-      shortcuts,
-      new RegExp(`<a\\b[^>]*href="${url}"[^>]*>${label}</a>`),
-    );
     assert.match(
       room,
       new RegExp(
