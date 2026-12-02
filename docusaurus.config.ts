@@ -196,9 +196,9 @@ const config: Config = {
       hideOnScroll: false,
       title: "Sajeetharan",
       logo: {
-        alt: "Sajeetharan's Logo",
-        src: "img/logo-sketch-96.webp",
-        srcDark: "img/logo-sketch-96.webp",
+        alt: "",
+        src: "img/avatar-128px.jpg",
+        srcDark: "img/avatar-128px.jpg",
         style: { borderRadius: "50%" },
       },
       items: [

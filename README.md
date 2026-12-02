@@ -141,8 +141,10 @@ The background section follows the selected projects, articles, and talk.
 The Happy to help section leads with the free, self-guided PM checklist and
 offers a separate Talk through a question link, rather than a mentoring pitch.
 Its browser and social-sharing title use the full name, Sajeetharan Sinnathurai;
-the visible greeting retains Sajee, while the navbar title beside the portrait
-reads "Sajeetharan".
+the visible greeting retains Sajee, while the navbar title beside the photographic
+headshot reads "Sajeetharan", with "DevEx. Agents. Product." beneath it.
+The compact brand lockup in `src/theme/Navbar/Logo/index.tsx` reuses the configured
+logo and home link, with a decorative image and a readable text tagline.
 Compact GitHub, LinkedIn, X/Twitter, and email icons sit below the introduction
 for quick contact, reusing the existing social-link component with accessible
 names and 44px targets. Text contact links remain near the bottom.

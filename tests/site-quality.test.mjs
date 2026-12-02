@@ -14,7 +14,16 @@ test("navigation prioritizes work and keeps secondary pages accessible", async (
     assert.ok(position > previous, `${label} is out of order`);
     previous = position;
   }
-  assert.match(navbar, /logo-sketch-96\.webp/);
+  const brand = navbar.match(
+    /<a\b[^>]*class="navbar__brand"[^>]*>[\s\S]*?<\/a>/,
+  )?.[0];
+  assert.ok(brand);
+  assert.match(brand, /href="\/"/);
+  assert.match(brand, /avatar-128px\.jpg/);
+  assert.match(brand, /alt=""/);
+  assert.match(brand, /height="36"/);
+  assert.match(brand, /width="36"/);
+  assert.match(brand, />DevEx\. Agents\. Product\.<\/span>/);
   assert.equal((navbar.match(/href="\/hire-me"/g) ?? []).length, 1);
   for (const url of [
     "/career",
@@ -30,9 +39,9 @@ test("navigation prioritizes work and keeps secondary pages accessible", async (
   }
   assert.doesNotMatch(navbar, /aria-label="Social profiles"/);
   assert.doesNotMatch(html, /aria-label="Connect with Sajeetharan"/);
-  assert.doesNotMatch(navbar, /logo-sketch\.png/);
-  const logo = await readFile("build/img/logo-sketch-96.webp");
-  assert.equal(logo.toString("ascii", 8, 12), "WEBP");
+  assert.doesNotMatch(navbar, /logo-sketch/);
+  const logo = await readFile("build/img/avatar-128px.jpg");
+  assert.equal(logo.readUInt16BE(0), 0xffd8);
   assert.ok(logo.length < 10_000, `logo is ${logo.length} bytes`);
 });
 
