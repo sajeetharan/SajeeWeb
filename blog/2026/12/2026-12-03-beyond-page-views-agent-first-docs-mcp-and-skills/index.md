@@ -13,22 +13,43 @@ tags:
   - documentation
   - developer-tools
 utcDate: "2026-12-03T00:00:00.000Z"
-description: "How llms.txt, Copy as Markdown, and ready-to-use prompts help connect documentation to AI workflows, with lessons from Mintlify, Cloudflare, and Microsoft Learn."
+description: "Results from my Cosmos DB documentation refresh: stronger reach, more copying on focused guides, and lessons about scoped indexes, Markdown, prompts, and consistency."
 ---
 
 Good documentation shouldn't stop being useful when a developer switches from the browser to an AI assistant.
 
-That is the idea behind my experiment with agent-first docs. The improvements span two sets of developer documentation, covering agent workflows, Model Context Protocol (MCP), skills, and discovery through `llms.txt`. I'm keeping the product names out because the approach matters more than the products.
+That is the idea behind my experiment with agent-first docs. I refreshed the Cosmos DB Agent Kit and Shell documentation, covering agent workflows, Model Context Protocol (MCP), skills, and documentation indexes.
 
 I started by asking whether this would bring more visits. But the more useful question is what happens next: **can a developer get the right documentation into an assistant and turn it into a working result?**
 
-Three pieces deserve more attention: `llms.txt`, Copy as Markdown, and ready-to-use prompts inside documentation.
+The results gave me encouraging signals about the overall refresh, especially the practical setup and usage guides. They also helped me separate what I observed from what I still need to test.
 
 <!-- truncate -->
 
 ![A developer, documentation, and an AI assistant connected through navigation, Markdown, and prompts](/img/blog/agent-first-docs-cover.webp)
 
-## `llms.txt` gives the assistant a map
+## What actually changed in my docs
+
+I compared the same documentation pages across equal 28-day windows before and after the refresh, excluding publication day and internal/test traffic.
+
+| Metric                      | Before | After |  Change |
+| --------------------------- | -----: | ----: | ------: |
+| Agent Kit page views        |    557 |   823 |  +47.8% |
+| Agent Kit distinct visitors |    350 |   479 |  +36.9% |
+| Shell page views            |    392 |   629 |  +60.5% |
+| Shell distinct visitors     |    226 |   458 | +102.7% |
+
+The strongest shift was in Agent Kit's focused guides: overview, setup, usage, and compatibility. Together, their page views grew from **54 to 381**, about **7.1 times** the baseline. Page views with a copy interaction increased from **2 to 32**, although that started from a small base.
+
+The setup guide alone went from **15 to 122 views**, with copy-interaction views increasing from **2 to 19**.
+
+There is an important counterpoint: across all pages, copy-interaction views fell from **40 to 36 for Agent Kit** and **37 to 28 for Shell**. For Agent Kit, copying shifted toward the focused guides rather than growing across the documentation as a whole.
+
+My reading is that the refreshed docs reached more people, and the practical Agent Kit guides attracted more views involving copying. That is a useful outcome to investigate further.
+
+It isn't proof that any one feature caused the improvement. The refresh combined content changes, indexes, and AI handoff guidance. The copy metric also doesn't distinguish Copy as Markdown from other copy actions, or show whether a copied example worked.
+
+## Why I chose focused documentation indexes
 
 An assistant can read a documentation page and still struggle to find the next one.
 
@@ -36,15 +57,17 @@ Perhaps the answer needs an authentication guide, a setup tutorial, and a refere
 
 The [`llms.txt` proposal](https://llmstxt.org/) addresses that navigation problem with a Markdown entry point: a short introduction and links to relevant content. Think of it as a map, not a replacement for the documentation.
 
-There is useful evidence behind this. In its [Docs URL Benchmark](https://www.mintlify.com/blog/llms-txt-agent-benchmark), Mintlify compared four documentation formats across 2,400 agent runs on 20 Mintlify-hosted sites. It reported an average of **2.23 failed page requests per task with HTML, compared with 0.11 for Markdown pages linking to `llms.txt`**.
+In our docs, we chose dedicated `llm.txt` files for each core area of Cosmos DB rather than one file covering the entire documentation set. The intention was to keep each index focused and make the relevant content easier to navigate. Here, `llm.txt` refers to our files; `llms.txt` is the filename used by the linked proposal.
 
-Answer accuracy remained in the mid-to-high 90s across formats. The benefit was reaching the information more efficiently, not suddenly making every answer more correct.
+That choice raised a useful question in a discussion with Waldek Mastykarz: how would an agent discover those files? Were we providing a discovery path, or expecting it to find a file under a product-specific path?
 
-That distinction makes the case more convincing to me. This is a vendor-run benchmark, not a result from my rollout or proof of a traffic lift. But it gives a concrete reason to provide a map instead of expecting agents to guess.
+**We don't currently have an explicit discovery mechanism for those per-area files.** An agent must find the URL or be given it. Creating a focused index and making that index discoverable are separate pieces of work.
 
-My takeaway: keep the index focused, link to it from the Markdown pages, and make sure its destinations work. If an assistant doesn't discover it automatically, include the URL in the prompt.
+I would address that with a root index linking to the area-specific files and links from relevant documentation pages. Explicitly supplying an index URL is another useful test, but it tests the file's usefulness when provided, not automatic discovery.
 
-## Copy as Markdown makes the handoff easier
+External research is useful background here: [Mintlify's Docs URL Benchmark](https://www.mintlify.com/blog/llms-txt-agent-benchmark) reports more efficient navigation when Markdown pages link to an index. That supports testing the approach; it isn't a result from my docs.
+
+## Why Copy as Markdown is part of the approach
 
 Not every developer starts inside an agent. Sometimes you find the right page yourself and want to ask an assistant to adapt it to your project.
 
@@ -54,9 +77,9 @@ A **Copy as Markdown** action can provide the article's headings, instructions, 
 
 ![A documentation page copied into a clean document for an AI assistant, retaining its heading, warning, and code block without the navigation sidebar](/img/blog/agent-first-docs-copy-markdown.webp)
 
-[Cloudflare's AI consumability guide](https://developers.cloudflare.com/style-guide/how-we-docs/ai-consumability/) documents both approaches: a page action for copying Markdown and machine-readable versions of individual pages. For one Workers getting-started page, Cloudflare reports 15,229 tokens for HTML versus 2,110 for Markdown.
+[Cloudflare's AI consumability guide](https://developers.cloudflare.com/style-guide/how-we-docs/ai-consumability/) documents both approaches: a page action for copying Markdown and machine-readable versions of individual pages.
 
-That is a specific example, not a universal saving. It does show why the format matters: less presentation markup competing with the instructions.
+That is a useful implementation reference, not evidence that my visitors used the same workflow. My own copy-interaction results show increased activity on focused guides, but don't establish which copy feature people used or what happened after the copy.
 
 There is an important detail here. A clean export must preserve meaning, not just remove HTML. If a guide has tabs for different platforms, the copied content still needs to associate each command with the right platform. Warnings, prerequisites, and code examples need to survive too.
 
@@ -88,6 +111,34 @@ This isn't a magic prompt or a guarantee of success. It is a clearer starting po
 
 I would maintain these prompts alongside the examples. If the setup process changes but the prompt doesn't, the docs now have two conflicting sets of instructions.
 
+## Check that the docs agree with each other
+
+Waldek also suggested a practical check: look for inconsistent facts across the documentation. He described trying this with the Dev Proxy docs cloned locally.
+
+The premise is worth testing. If a setup guide, reference page, and sample give conflicting requirements, an assistant has to decide which one to follow. A cleaner export won't resolve that conflict.
+
+I don't have his original prompt, so this is an example I would use, not a reproduction of his prompt or a check I've completed:
+
+```text
+Review the documentation in this local repository for conflicting facts.
+Do not edit files.
+
+Compare prerequisites, supported versions, authentication, permissions,
+configuration values, commands, defaults, and feature limitations across
+guides, reference pages, and examples.
+
+For each potential conflict:
+- Cite both file paths and line numbers, with short supporting excerpts.
+- Explain whether the statements apply to the same version and scenario.
+- Distinguish contradictions from intentional differences or missing context.
+- Describe what needs verification; don't invent the correct answer.
+
+Prioritize conflicts that could prevent setup or lead to unsafe permissions.
+Report only findings supported by the repository.
+```
+
+I would review each finding before changing anything. Different instructions can be correct for different versions or environments; the goal is to find real contradictions, not make every page identical.
+
 ## MCP and skills keep the guidance close to the work
 
 These pieces have different jobs:
@@ -117,19 +168,19 @@ The experience I want is straightforward:
 
 To test the benefit locally, I'd run the same representative tasks with and without these aids, keeping the assistant version, environment, and task instructions consistent. I'd check whether it reached the right page, avoided broken links, preserved important warnings, and completed the documented verification.
 
-That would test my implementation rather than borrowing someone else's benchmark as proof.
+That would help isolate which parts of my implementation contributed, rather than treating the overall increase as proof for every feature.
 
-I don't yet have a verified traffic-lift result from my rollout. But traffic isn't the only useful outcome: a developer who completes a task with the right documentation may never open another browser page.
+The before-and-after results already show stronger reach and more copy activity on specific guides. What they don't tell me is whether an assistant discovered an index, used a prompt, or helped someone complete a task.
 
 ## My takeaway
 
-The strongest case for agent-first documentation isn't that a text file will magically increase visits.
+My documentation refresh was followed by higher page views and distinct visitor counts for both documentation sets, with a particularly strong shift toward practical Agent Kit guides.
 
-It is that we can remove avoidable friction between finding instructions and using them.
+That is the result I can share. I can't attribute it to a text file alone, and I wouldn't describe copying as a success everywhere when the overall totals declined.
 
-`llms.txt` provides the map. Markdown provides portable context. A well-written prompt provides a starting action. MCP and skills can bring the relevant tools and guidance into the workflow.
+Focused indexes, portable Markdown, task-specific prompts, MCP, and skills are the pieces I'm exploring together. The discussion also exposed two things worth checking next: whether agents can discover those indexes, and whether the instructions they find agree with each other.
 
-There is published evidence for more efficient retrieval, and practical examples of documentation platforms supporting the handoff. The next step is to verify the whole journey on our own docs.
+Better reach is encouraging. A consistent, discoverable path to a working result is the next thing to verify.
 
 That is the direction I want to keep building toward: **documentation that helps developers finish the task, wherever they choose to work.**
 
