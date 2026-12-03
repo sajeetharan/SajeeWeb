@@ -12,112 +12,122 @@ tags:
   - documentation
   - developer-tools
 utcDate: "2026-12-03T00:00:00.000Z"
-description: "My experiment with agent-first documentation, MCP, skills, and llms.txt: what I could measure, where analytics failed, and why page views alone aren't enough."
+description: "How llms.txt, Copy as Markdown, and ready-to-use prompts help connect documentation to AI workflows, with lessons from Mintlify, Cloudflare, and Microsoft Learn."
 ---
 
-I wanted to test something I'd been wondering about: if we make documentation easier for AI assistants to find and use, does that bring more people to it?
+Good documentation shouldn't stop being useful when a developer switches from the browser to an AI assistant.
 
-I used October 28 as the rollout marker for a broader set of improvements across two sets of developer documentation: agent workflows, Model Context Protocol (MCP), skills, and discovery through `llms.txt`. I'm leaving the product names out because this is about the experiment and what I could actually measure.
+That is the idea behind my experiment with agent-first docs. I used October 28 as the rollout marker for improvements across two sets of developer documentation, covering agent workflows, Model Context Protocol (MCP), skills, and discovery through `llms.txt`. I'm keeping the product names out because the approach matters more than the products.
 
-I expected the changes to be the interesting part. Instead, I spent most of my time working out what I could reasonably call evidence.
+I started by asking whether this would bring more visits. But the more useful question is what happens next: **can a developer get the right documentation into an assistant and turn it into a working result?**
+
+Three pieces deserve more attention: `llms.txt`, Copy as Markdown, and ready-to-use prompts inside documentation.
 
 <!-- truncate -->
 
-## What I was trying to find out
+## `llms.txt` gives the assistant a map
 
-The idea was simple. Developers increasingly ask an assistant for help instead of starting with a documentation search. If the assistant can find the right instructions, perhaps it gives a better answer, links to the source, and sends a more relevant visitor to the docs.
+An assistant can read a documentation page and still struggle to find the next one.
 
-There are a few assumptions in that chain.
+Perhaps the answer needs an authentication guide, a setup tutorial, and a reference page. Without a useful index, the assistant may guess URLs or spend several requests finding its way around.
 
-Publishing `llms.txt` doesn't mean an assistant reads it. Reading it doesn't mean the assistant uses it. And using the documentation doesn't necessarily produce a website visit - the developer might get everything they need in the answer.
+The [`llms.txt` proposal](https://llmstxt.org/) addresses that navigation problem with a Markdown entry point: a short introduction and links to relevant content. Think of it as a map, not a replacement for the documentation.
 
-Still, visits seemed like a sensible place to start. I already had documentation analytics, and I wanted to see whether anything changed after the rollout.
+There is useful evidence behind this. In its [Docs URL Benchmark](https://www.mintlify.com/blog/llms-txt-agent-benchmark), Mintlify compared four documentation formats across 2,400 agent runs on 20 Mintlify-hosted sites. It reported an average of **2.23 failed page requests per task with HTML, compared with 0.11 for Markdown pages linking to `llms.txt`**.
 
-## This wasn't just a discovery-file experiment
+Answer accuracy remained in the mid-to-high 90s across formats. The benefit was reaching the information more efficiently, not suddenly making every answer more correct.
 
-`llms.txt` was one piece of the work, not the whole experiment.
+That distinction makes the case more convincing to me. This is a vendor-run benchmark, not a result from my rollout or proof of a traffic lift. But it gives a concrete reason to provide a map instead of expecting agents to guess.
 
-The broader question was whether the documentation supported someone working through an agent. That includes discovering the right instructions, understanding how to connect tools through MCP, and knowing when and how to use a skill.
+My takeaway: keep the index focused, link to it from the Markdown pages, and make sure its destinations work. If an assistant doesn't discover it automatically, include the URL in the prompt.
 
-Those pieces have different jobs:
+## Copy as Markdown makes the handoff easier
 
-- **Agent documentation** explains the workflow: what someone can accomplish, what they need first, and how to get started.
-- **MCP documentation** explains how an assistant connects to tools and what access or configuration those tools require.
-- **Skills documentation** explains reusable task guidance, when it applies, and how to use it.
-- **`llms.txt`** offers a machine-readable entry point to relevant documentation.
+Not every developer starts inside an agent. Sometimes you find the right page yourself and want to ask an assistant to adapt it to your project.
 
-I wanted to evaluate that overall experience. Could a developer start with a task, find the relevant guidance, and use an assistant to make progress without getting stuck between setup instructions, tool configuration, and skill usage?
+That handoff should be simple.
 
-That is a bigger question than whether a crawler fetched a text file. It also needs more than a traffic chart to answer.
+A **Copy as Markdown** action can provide the article's headings, instructions, links, and code blocks without asking someone to select around navigation menus and page furniture. A directly accessible Markdown URL gives agents another way to retrieve the same content.
 
-## The first number wasn't an answer
+[Cloudflare's AI consumability guide](https://developers.cloudflare.com/style-guide/how-we-docs/ai-consumability/) documents both approaches: a page action for copying Markdown and machine-readable versions of individual pages. For one Workers getting-started page, Cloudflare reports 15,229 tokens for HTML versus 2,110 for Markdown.
 
-My first successful query returned 587 page views across nine pages in one of the documentation sets.
+That is a specific example, not a universal saving. It does show why the format matters: less presentation markup competing with the instructions.
 
-Useful, but not what I needed.
+There is an important detail here. A clean export must preserve meaning, not just remove HTML. If a guide has tabs for different platforms, the copied content still needs to associate each command with the right platform. Warnings, prerequisites, and code examples need to survive too.
 
-The query added up traffic from monthly metrics over a broader period. It couldn't tell me how much happened before October 28 and how much happened afterward.
+For me, the test isn't whether the button copies something. It is whether the copied content gives the assistant enough context to help without losing an important condition.
 
-I had asked, "Did visits grow?" The query had answered, "Here are some visits."
+## A prompt in the docs turns reading into a next step
 
-That sent me back to daily data.
+Even with the right page, a developer still has to decide what to ask.
 
-For an initial comparison, I chose October 24-27 as the baseline and October 29-November 1 as the post-change period. Four days on either side, with rollout day left out because I didn't have an exact deployment time.
+"Help me set this up" leaves a lot open. Which environment? What is already installed? Should the assistant explain, edit files, or run commands?
 
-This was only a quick check. Those periods contain different weekdays, and four days is a small sample. A quiet weekend or a single shared link could move the numbers considerably. For a more useful comparison, I'd want several complete weeks with matching weekday coverage.
+A task-specific prompt can carry those expectations across. [Mintlify's Prompt component](https://www.mintlify.com/docs/components/prompt) is an example of this pattern: documentation authors can provide prompts that readers copy or open directly in Cursor.
 
-## Then I couldn't get the data
+Here is the kind of starter prompt I'd put beside a setup guide. Replace the bracketed values before using it:
 
-The daily queries kept failing.
+```text
+Help me complete [task] using this documentation: [documentation URL].
 
-The analytics backend reported that the shared compute capacity had exceeded its limits. I tried reducing the work: filtering earlier, using document identifiers instead of parsing URLs, and aggregating before joining metadata.
+My environment is [OS, language, framework, and version].
+Read the guide and its prerequisites before proposing changes.
+Ask for any missing configuration; don't invent values.
+Never ask me to paste secrets into chat.
+Explain required permissions and ask before changing external resources.
+Use the documented steps and finish with the guide's verification check.
+Link to the documentation you used.
+```
 
-It still returned throttling errors.
+This isn't a magic prompt or a guarantee of success. It is a clearer starting point: the task, source, constraints, and expected finish line travel together.
 
-So I had a change in production, an aggregate traffic count, and no verified before-and-after result.
+I would maintain these prompts alongside the examples. If the setup process changes but the prompt doesn't, the docs now have two conflicting sets of instructions.
 
-That's where the result of this initial attempt stands. I can't give you a growth percentage, and I don't want to dress up the 587 page views as one.
+## MCP and skills keep the guidance close to the work
 
-I also wouldn't interpret missing results as flat traffic. The measurement failed; that tells me nothing about which way visits moved.
+These pieces have different jobs:
 
-## What I'd do differently
+- **`llms.txt`** helps an assistant locate relevant pages.
+- **Markdown and copy actions** make the content easier to bring into its context.
+- **Prompts** explain the task and how to approach it.
+- **MCP** can connect the assistant to documentation search or other tools, depending on the server.
+- **Skills** provide reusable task guidance, including when and how to use those tools.
 
-I'd spend more time on the measurement plan before making the changes.
+[Microsoft Learn's MCP getting-started guide](https://learn.microsoft.com/en-us/training/support/mcp-get-started) illustrates why the last two matter together. It covers connecting the server, using it, and setting instructions when the assistant doesn't use the documentation tools as expected. It also describes a plugin combining the Learn MCP server with agent skills.
 
-First, I'd save a daily baseline and check how long new traffic takes to appear in the analytics system. Comparing a fully loaded "before" period with a partially loaded "after" period is an easy way to produce a misleading chart.
+Making a tool available and helping an assistant use it appropriately are different problems. Good documentation needs to cover both, including permissions and a way to verify the first successful operation.
 
-I'd also keep a record of anything else happening around the rollout: releases, announcements, social posts, or other changes that might send people to the docs. If traffic rises after an update, the update isn't automatically the reason.
+## The workflow is the real test
 
-I'd also be explicit about what the experiment can isolate. Here, the scope includes agent workflows, MCP guidance, skills documentation, and `llms.txt`. Any eventual result would apply to the combined experience. It wouldn't tell me which part mattered most. If I wanted to answer that, I'd need to stage the changes separately.
+The experience I want is straightforward:
 
-## Visits are only part of the picture
+1. A developer starts with a task.
+2. The assistant finds the right guidance through the index, a direct link, or documentation search.
+3. The developer can hand over a clean Markdown page and a relevant starter prompt.
+4. The assistant follows the prerequisites, uses any required tools with appropriate approval, and checks the result.
 
-The more I thought about the experiment, the less comfortable I felt using visits as the only measure.
+To test the benefit locally, I'd run the same representative tasks with and without these aids, keeping the assistant version, environment, and task instructions consistent. I'd check whether it reached the right page, avoided broken links, preserved important warnings, and completed the documented verification.
 
-Imagine an assistant retrieves the right page and helps someone finish a setup task without opening a browser. That could be a good outcome with no additional page view.
+That would test my implementation rather than borrowing someone else's benchmark as proof.
 
-Or imagine traffic increases, but people arrive on the wrong page and leave immediately. The chart looks better; the documentation may not be helping more.
+I don't yet have a verified traffic-lift result from my rollout. But traffic isn't the only useful outcome: a developer who completes a task with the right documentation may never open another browser page.
 
-For a follow-up, I'd want to look at a few things alongside visits:
+## My takeaway
 
-- **Retrieval:** where logs are available, are assistants requesting the relevant files and pages?
-- **Referrals:** are identifiable assistant sources sending people to the documentation?
-- **MCP setup:** can someone follow the guidance, connect the intended tools, and complete a first tool call with the appropriate permissions?
-- **Skill usage:** can an assistant find the relevant skill and apply its guidance to the right task?
-- **Task completion:** can an assistant use the docs to guide someone through a real developer task correctly?
+The strongest case for agent-first documentation isn't that a text file will magically increase visits.
 
-Each has limits. A server request doesn't prove the content influenced an answer. Referrers aren't always preserved. A copy-button click doesn't prove the example worked. A tool call or skill invocation shows activity, but not necessarily a correct outcome.
+It is that we can remove avoidable friction between finding instructions and using them.
 
-But together, they would give me a much better picture than a page-view total.
+`llms.txt` provides the map. Markdown provides portable context. A well-written prompt provides a starting action. MCP and skills can bring the relevant tools and guidance into the workflow.
 
-I'd also choose a similar, unchanged documentation group as a comparison. If traffic goes up everywhere, I'd be less inclined to credit my changes. If the updated docs improve while the comparison group stays roughly steady, that would be more interesting - though still something to investigate rather than declare a win.
+There is published evidence for more efficient retrieval, and practical examples of documentation platforms supporting the handoff. The next step is to verify the whole journey on our own docs.
 
-## Where that leaves the experiment
+That is the direction I want to keep building toward: **documentation that helps developers finish the task, wherever they choose to work.**
 
-I started with a question about whether agent-friendly documentation could bring in more visits. I haven't answered it yet.
+## Further reading
 
-What I have is a clearer follow-up: longer comparison windows, verified data freshness, a comparison group, and practical tests that follow the whole journey from finding the docs to configuring an MCP connection, using a skill, and completing a task.
-
-I'm still interested in the approach. I just don't have evidence of a traffic lift to share yet.
-
-If you're trying something similar, my advice is to capture the baseline before you publish and test a real workflow, not just the discovery file. It's much easier to decide what success should look like before there's a number you're tempted to call a result.
+- [The `llms.txt` proposal](https://llmstxt.org/) - the purpose and structure of an agent-friendly documentation index.
+- [Mintlify: Docs URL Benchmark](https://www.mintlify.com/blog/llms-txt-agent-benchmark) - a comparison of agent navigation across documentation formats.
+- [Cloudflare: AI consumability](https://developers.cloudflare.com/style-guide/how-we-docs/ai-consumability/) - Markdown exports, copy actions, and preserving content structure.
+- [Mintlify: Prompt component](https://www.mintlify.com/docs/components/prompt) - embedding reusable prompts in documentation.
+- [Microsoft Learn: Get started with the MCP Server](https://learn.microsoft.com/en-us/training/support/mcp-get-started) - connecting documentation tools and guiding their use.
