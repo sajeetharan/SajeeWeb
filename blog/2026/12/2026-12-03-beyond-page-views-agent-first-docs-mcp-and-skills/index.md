@@ -18,7 +18,7 @@ description: "Results from my Cosmos DB documentation refresh: stronger reach, m
 
 Good documentation shouldn't stop being useful when a developer switches from the browser to an AI assistant.
 
-That is the idea behind my experiment with agent-first docs. I refreshed the Cosmos DB Agent Kit and Shell documentation, covering agent workflows, Model Context Protocol (MCP), skills, and documentation indexes.
+That is the idea behind my experiment with agent-first docs. I refreshed two developer documentation sets, covering agent workflows, Model Context Protocol (MCP), skills, and documentation indexes. I'll refer to them as documentation set A and documentation set B.
 
 I started by asking whether this would bring more visits. But the more useful question is what happens next: **can a developer get the right documentation into an assistant and turn it into a working result?**
 
@@ -32,20 +32,20 @@ The results gave me encouraging signals about the overall refresh, especially th
 
 I compared the same documentation pages across equal 28-day windows before and after the refresh, excluding publication day and internal/test traffic.
 
-| Metric                      | Before | After |  Change |
-| --------------------------- | -----: | ----: | ------: |
-| Agent Kit page views        |    557 |   823 |  +47.8% |
-| Agent Kit distinct visitors |    350 |   479 |  +36.9% |
-| Shell page views            |    392 |   629 |  +60.5% |
-| Shell distinct visitors     |    226 |   458 | +102.7% |
+| Metric                  | Before | After |  Change |
+| ----------------------- | -----: | ----: | ------: |
+| Set A page views        |    557 |   823 |  +47.8% |
+| Set A distinct visitors |    350 |   479 |  +36.9% |
+| Set B page views        |    392 |   629 |  +60.5% |
+| Set B distinct visitors |    226 |   458 | +102.7% |
 
-The strongest shift was in Agent Kit's focused guides: overview, setup, usage, and compatibility. Together, their page views grew from **54 to 381**, about **7.1 times** the baseline. Page views with a copy interaction increased from **2 to 32**, although that started from a small base.
+The strongest shift was in set A's focused guides: overview, setup, usage, and compatibility. Together, their page views grew from **54 to 381**, about **7.1 times** the baseline. Page views with a copy interaction increased from **2 to 32**, although that started from a small base.
 
 The setup guide alone went from **15 to 122 views**, with copy-interaction views increasing from **2 to 19**.
 
-There is an important counterpoint: across all pages, copy-interaction views fell from **40 to 36 for Agent Kit** and **37 to 28 for Shell**. For Agent Kit, copying shifted toward the focused guides rather than growing across the documentation as a whole.
+There is an important counterpoint: across all pages, copy-interaction views fell from **40 to 36 for set A** and **37 to 28 for set B**. For set A, copying shifted toward the focused guides rather than growing across the documentation as a whole.
 
-My reading is that the refreshed docs reached more people, and the practical Agent Kit guides attracted more views involving copying. That is a useful outcome to investigate further.
+My reading is that the refreshed docs reached more people, and the practical guides in set A attracted more views involving copying. That is a useful outcome to investigate further.
 
 It isn't proof that any one feature caused the improvement. The refresh combined content changes, indexes, and AI handoff guidance. The copy metric also doesn't distinguish Copy as Markdown from other copy actions, or show whether a copied example worked.
 
@@ -174,7 +174,7 @@ The before-and-after results already show stronger reach and more copy activity 
 
 ## My takeaway
 
-My documentation refresh was followed by higher page views and distinct visitor counts for both documentation sets, with a particularly strong shift toward practical Agent Kit guides.
+My documentation refresh was followed by higher page views and distinct visitor counts for both documentation sets, with a particularly strong shift toward practical guides in set A.
 
 That is the result I can share. I can't attribute it to a text file alone, and I wouldn't describe copying as a success everywhere when the overall totals declined.
 
