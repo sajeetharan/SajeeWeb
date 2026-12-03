@@ -2,6 +2,7 @@
 title: "Beyond Page Views: My Experiment with Agent-First Docs, MCP, and Skills"
 Date: "2026-12-03"
 slug: beyond-page-views-agent-first-docs-mcp-and-skills
+image: /img/blog/agent-first-docs-cover.webp
 authors:
   - Sajeetharan
 tags:
@@ -17,13 +18,15 @@ description: "How llms.txt, Copy as Markdown, and ready-to-use prompts help conn
 
 Good documentation shouldn't stop being useful when a developer switches from the browser to an AI assistant.
 
-That is the idea behind my experiment with agent-first docs. I used October 28 as the rollout marker for improvements across two sets of developer documentation, covering agent workflows, Model Context Protocol (MCP), skills, and discovery through `llms.txt`. I'm keeping the product names out because the approach matters more than the products.
+That is the idea behind my experiment with agent-first docs. The improvements span two sets of developer documentation, covering agent workflows, Model Context Protocol (MCP), skills, and discovery through `llms.txt`. I'm keeping the product names out because the approach matters more than the products.
 
 I started by asking whether this would bring more visits. But the more useful question is what happens next: **can a developer get the right documentation into an assistant and turn it into a working result?**
 
 Three pieces deserve more attention: `llms.txt`, Copy as Markdown, and ready-to-use prompts inside documentation.
 
 <!-- truncate -->
+
+![A developer, documentation, and an AI assistant connected through navigation, Markdown, and prompts](/img/blog/agent-first-docs-cover.webp)
 
 ## `llms.txt` gives the assistant a map
 
@@ -48,6 +51,8 @@ Not every developer starts inside an agent. Sometimes you find the right page yo
 That handoff should be simple.
 
 A **Copy as Markdown** action can provide the article's headings, instructions, links, and code blocks without asking someone to select around navigation menus and page furniture. A directly accessible Markdown URL gives agents another way to retrieve the same content.
+
+![A documentation page copied into a clean document for an AI assistant, retaining its heading, warning, and code block without the navigation sidebar](/img/blog/agent-first-docs-copy-markdown.webp)
 
 [Cloudflare's AI consumability guide](https://developers.cloudflare.com/style-guide/how-we-docs/ai-consumability/) documents both approaches: a page action for copying Markdown and machine-readable versions of individual pages. For one Workers getting-started page, Cloudflare reports 15,229 tokens for HTML versus 2,110 for Markdown.
 
@@ -98,6 +103,10 @@ These pieces have different jobs:
 Making a tool available and helping an assistant use it appropriately are different problems. Good documentation needs to cover both, including permissions and a way to verify the first successful operation.
 
 ## The workflow is the real test
+
+![Conceptual journey from an llms.txt navigation map through Markdown, a prompt, MCP tools, and reusable skills to a completed task](/img/blog/agent-first-docs-workflow.webp)
+
+_Complementary parts of an agent-friendly workflow, not a required execution order. Illustrations are AI-generated._
 
 The experience I want is straightforward:
 
