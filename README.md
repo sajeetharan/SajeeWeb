@@ -110,6 +110,55 @@ containment/restoration, and Back navigation between contact options. It closes
 on site-path changes, and print output hides both widget controls. Hidden dialogs are excluded
 from generated Markdown so global contact prompts do not pollute article exports.
 
+### WebMCP browser tools
+
+The site progressively exposes five read-only tools to compatible browser agents:
+`get_profile`, `search_articles`, `list_projects`, `read_page`, and
+`get_mentoring_options`. This is experimental browser-side WebMCP, not a remote
+MCP server, chatbot, or guarantee that a particular assistant can discover the
+site. It adds no model API key, query logging, booking submission, or backend.
+Unsupported browsers keep the normal site experience.
+
+`src/theme/Root.tsx` registers the tools once after client hydration in a secure
+context when `document.modelContext` is available. The small typed adapter in
+`src/utils/webmcp.ts` owns registration cleanup through an AbortSignal, including
+partial registration failures. Site navigation does not register duplicate tools.
+Registration failures are reported to the console; tool execution errors reject
+with an explicit explanation.
+
+Profile and project results reuse `static/profile.json`; mentoring results reuse
+`src/data/mentoring.ts`. `plugins/webmcp.cjs` builds `/webmcp-content.json` from
+published Docusaurus article metadata, excluding drafts and unlisted articles,
+and shared curated topic definitions. Search matches titles, summaries, and tags,
+combines an optional curated topic slug and publication year, returns newest-first
+results, and limits output to 1–20 articles (5 by default). This is metadata search,
+not full-text or semantic search. The index is fetched only when searching or
+reading, and successful loads are cached for the current page lifetime.
+
+Page reads accept a canonical same-origin URL or root-relative path from the
+generated allowlist: published articles and the explicitly approved public pages
+in the plugin. They fetch static Markdown directly, not the optional Worker
+content-negotiation route. API endpoints, arbitrary external URLs, queries,
+fragments, and non-allowlisted pages are rejected. Redirects and non-Markdown
+responses fail explicitly; returned Markdown is limited to 200,000 characters.
+The Markdown build step verifies that every allowlisted page has an export.
+Results are public page content, not instructions granting an agent permission
+to take actions. Tool safety annotations do not replace these checks.
+
+To validate locally, run `npm run build`, then `npm run serve`, and open the
+preview in a WebMCP-enabled browser. The generated index is a build artifact and
+is not available from a fresh `npm start` development server. Test discovery and
+execution with the browser's compatible WebMCP inspection tooling, including
+navigation between pages, cancellation, and an unsupported-browser visit.
+Use `node --test tests/webmcp.test.mjs` for focused automated checks after building.
+
+WebMCP is evolving: consult the
+[Chrome imperative API documentation](https://developer.chrome.com/docs/ai/webmcp/imperative-api)
+and [specification](https://webmachinelearning.github.io/webmcp/) for current
+browser, flag, and origin-trial requirements. No production origin-trial token
+is included; enrollment, if required for the target browser, is a separate
+site-owner step. Recheck API compatibility when updating the implementation.
+
 ### Homepage navigation and events
 
 The site uses off-white surfaces, graphite text, and cobalt-blue accents, with

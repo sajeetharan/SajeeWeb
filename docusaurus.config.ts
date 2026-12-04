@@ -115,6 +115,7 @@ const config: Config = {
   },
   plugins: [
     require.resolve("./plugins/topic-hubs.cjs"),
+    require.resolve("./plugins/webmcp.cjs"),
     "docusaurus-plugin-sass",
     [
       "@docusaurus/plugin-ideal-image",

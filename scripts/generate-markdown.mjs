@@ -45,6 +45,13 @@ for (const htmlFile of await findHtmlFiles(buildDirectory)) {
   await writeFile(markdownFile, markdown, "utf8");
 }
 
+const webmcpContent = JSON.parse(
+  await readFile(path.join(buildDirectory, "webmcp-content.json"), "utf8"),
+);
+for (const { markdownUrl } of webmcpContent.pages) {
+  await readFile(path.join(buildDirectory, markdownUrl), "utf8");
+}
+
 const skillIndexFile = path.join(
   buildDirectory,
   ".well-known",
