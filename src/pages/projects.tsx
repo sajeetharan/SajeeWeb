@@ -3,7 +3,7 @@ import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 
 import { Project, ProjectData } from "../components/projects/Project";
-import { featuredProjects } from "../data/featured-projects";
+import { cosmosDbAgentKit, featuredProjects } from "../data/featured-projects";
 
 const assetsDir = "./assets/projects";
 const projects: ProjectData[] = [
@@ -44,12 +44,8 @@ const projects: ProjectData[] = [
     image: "/img/cosmos-toolkit.png",
   },
   {
-    title: "Azure Cosmos DB Agent Kit",
-    description:
-      "A collection of AI coding agent skills for Azure Cosmos DB. Contains 45+ performance optimization rules across 8 categories covering data modeling, partition keys, queries, and SDK best practices.",
-    url: "https://github.com/AzureCosmosDB/cosmosdb-agent-kit",
+    ...cosmosDbAgentKit,
     image: require(`${assetsDir}/cosmosdb-agent-kit.jpg`),
-    role: "Author",
   },
   {
     title: "Cosmos Graphic",

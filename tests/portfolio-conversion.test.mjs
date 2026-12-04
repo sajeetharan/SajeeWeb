@@ -130,27 +130,30 @@ test("homepage prioritizes technical evidence and selected content, not rotating
   assert.doesNotMatch(html, /data-desk-reviews|Office section shortcuts/);
 });
 
-test("the introduction shows a shipped deliverable with working build notes", async () => {
+test("the introduction features Cosmos DB Agent Kit with its source and shipped skills", async () => {
   const html = await readFile("build/index.html", "utf8");
-  const { projects } = JSON.parse(
-    await readFile("static/profile.json", "utf8"),
-  );
-  const project = projects.find(({ id }) => id === "cosmos-agent-starter");
   const hero = html.match(/<header\b[^>]*id="about"[\s\S]*?<\/header>/)?.[0];
   assert.ok(hero);
   const proof = hero.match(
-    /<div\b[^>]*data-intro-project="cosmos-agent-starter"[^>]*>([\s\S]*?)<\/div>/,
+    /<div\b[^>]*data-intro-project="cosmosdb-agent-kit"[^>]*>([\s\S]*?)<\/div>/,
   )?.[1];
   assert.ok(
     proof,
     "a shipped example must be in the introduction, not below it",
   );
-  assert.ok(proof.includes(project.title));
-  assert.ok(proof.includes(project.outcome));
-  assert.ok(proof.includes(`href="${project.guide}"`));
-  assert.match(proof, /data-portfolio-action="guide"/);
-  const guide = await readFile(`build${project.guide}/index.html`, "utf8");
-  assert.match(guide, /<h1\b/);
+  assert.match(proof, /Azure Cosmos DB Agent Kit/);
+  assert.match(
+    proof,
+    /45\+ performance optimization rules across 8 categories/,
+  );
+  assert.match(
+    proof,
+    /href="https:\/\/github\.com\/AzureCosmosDB\/cosmosdb-agent-kit"/,
+  );
+  assert.match(proof, /data-portfolio-action="source"/);
+  assert.doesNotMatch(proof, /Cosmos Agent Starter/);
+  const projects = await readFile("build/projects/index.html", "utf8");
+  assert.match(projects, /data-portfolio-project="cosmosdb-agent-kit"/);
 });
 
 test("Cosmos Agent Starter uses bundled artwork instead of an external thumbnail", async () => {

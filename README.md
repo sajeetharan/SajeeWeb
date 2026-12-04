@@ -299,9 +299,10 @@ their saved choice.
 The homepage starts with a clear introduction and a labeled work navigation
 group: View projects and Read articles. Projects use the primary filled button;
 articles use a text link with a 44px-minimum height and visible keyboard focus.
-The introduction also highlights Cosmos Agent Starter's shipped outcome and
-links to its build notes, using the shared featured-project facts. Its Projects
-card uses the local agent-guide artwork rather than a remote GitHub thumbnail.
+The introduction highlights Azure Cosmos DB Agent Kit and links to its source,
+sharing its project facts with the Projects card through `src/data/featured-projects.ts`.
+The Cosmos Agent Starter Projects card uses the local agent-guide artwork
+rather than a remote GitHub thumbnail.
 Talks are accessible from the navbar and the selected recording. The introduction does not
 repeat the award credentials under the greeting. The Happy to help section
 offers resources and conversation rather than a booking-first pitch; the

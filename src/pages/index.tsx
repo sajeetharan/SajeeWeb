@@ -7,7 +7,7 @@ import Head from "@docusaurus/Head";
 import Image from "@theme/IdealImage";
 import { personSchema, profile } from "../data/profile";
 import { DeveloperDesk } from "../components/homepage/DeveloperDesk";
-import { featuredProjects } from "../data/featured-projects";
+import { cosmosDbAgentKit, featuredProjects } from "../data/featured-projects";
 import NavbarSocialLinks from "../components/NavbarSocialLinks";
 import styles from "./index.module.scss";
 
@@ -104,19 +104,18 @@ export default function Home(): JSX.Element {
             </p>
             <div
               className={styles.shippedWork}
-              data-intro-project={featuredProjects[0].id}
+              data-intro-project={cosmosDbAgentKit.id}
             >
               <p className={styles.eyebrow}>One thing I shipped</p>
               <Link
-                to={featuredProjects[0].guide}
+                to={cosmosDbAgentKit.url}
                 className={styles.textLink}
-                data-portfolio-project={featuredProjects[0].id}
-                data-portfolio-action="guide"
+                data-portfolio-project={cosmosDbAgentKit.id}
+                data-portfolio-action="source"
               >
-                {featuredProjects[0].title}{" "}
-                <span aria-hidden="true">&rarr;</span>
+                {cosmosDbAgentKit.title} <span aria-hidden="true">&rarr;</span>
               </Link>
-              <p>{featuredProjects[0].outcome}</p>
+              <p>{cosmosDbAgentKit.description}</p>
             </div>
             <nav className={styles.primaryActions} aria-label="Browse my work">
               <Link className={styles.projectCta} to="#featured-projects">
