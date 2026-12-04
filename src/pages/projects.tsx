@@ -9,8 +9,7 @@ const assetsDir = "./assets/projects";
 const projects: ProjectData[] = [
   {
     ...featuredProjects[0],
-    image:
-      "https://opengraph.githubassets.com/1/sajeetharan/cosmos-agent-starter",
+    image: require("../../static/img/blog/build-ai-agent-cosmos-db-og.png"),
   },
   {
     ...featuredProjects[1],

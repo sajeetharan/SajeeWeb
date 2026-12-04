@@ -102,6 +102,22 @@ export default function Home(): JSX.Element {
               AI agents, create reusable skills and MCP integrations, and bring
               AI into developer workflows.
             </p>
+            <div
+              className={styles.shippedWork}
+              data-intro-project={featuredProjects[0].id}
+            >
+              <p className={styles.eyebrow}>One thing I shipped</p>
+              <Link
+                to={featuredProjects[0].guide}
+                className={styles.textLink}
+                data-portfolio-project={featuredProjects[0].id}
+                data-portfolio-action="guide"
+              >
+                {featuredProjects[0].title}{" "}
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <p>{featuredProjects[0].outcome}</p>
+            </div>
             <nav className={styles.primaryActions} aria-label="Browse my work">
               <Link className={styles.projectCta} to="#featured-projects">
                 View projects <span aria-hidden="true">&rarr;</span>

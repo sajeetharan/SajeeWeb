@@ -130,6 +130,54 @@ test("homepage prioritizes technical evidence and selected content, not rotating
   assert.doesNotMatch(html, /data-desk-reviews|Office section shortcuts/);
 });
 
+test("the introduction shows a shipped deliverable with working build notes", async () => {
+  const html = await readFile("build/index.html", "utf8");
+  const { projects } = JSON.parse(
+    await readFile("static/profile.json", "utf8"),
+  );
+  const project = projects.find(({ id }) => id === "cosmos-agent-starter");
+  const hero = html.match(/<header\b[^>]*id="about"[\s\S]*?<\/header>/)?.[0];
+  assert.ok(hero);
+  const proof = hero.match(
+    /<div\b[^>]*data-intro-project="cosmos-agent-starter"[^>]*>([\s\S]*?)<\/div>/,
+  )?.[1];
+  assert.ok(
+    proof,
+    "a shipped example must be in the introduction, not below it",
+  );
+  assert.ok(proof.includes(project.title));
+  assert.ok(proof.includes(project.outcome));
+  assert.ok(proof.includes(`href="${project.guide}"`));
+  assert.match(proof, /data-portfolio-action="guide"/);
+  const guide = await readFile(`build${project.guide}/index.html`, "utf8");
+  assert.match(guide, /<h1\b/);
+});
+
+test("Cosmos Agent Starter uses bundled artwork instead of an external thumbnail", async () => {
+  const html = await readFile("build/projects/index.html", "utf8");
+  assert.doesNotMatch(html, /opengraph\.githubassets\.com/);
+  const card = html.match(
+    /<div\b[^>]*class="card__image[^"]*"[^>]*>[\s\S]*?<h2\b[^>]*>Cosmos Agent Starter<\/h2>/,
+  )?.[0];
+  assert.ok(card);
+  const assets = [
+    ...card.matchAll(
+      /(?:src|srcset)="([^"]*build-ai-agent-cosmos-db-og[^"]*)"/g,
+    ),
+  ].flatMap(([, value]) =>
+    value.split(",").map((entry) => entry.trim().split(" ")[0]),
+  );
+  assert.ok(
+    assets.length > 0,
+    "the first card must contain the bundled agent artwork",
+  );
+  for (const asset of new Set(assets)) {
+    assert.ok(asset.startsWith("/assets/"), "thumbnail must be served locally");
+    const image = await readFile(`build${asset}`);
+    assert.ok(image.length > 0, "bundled thumbnail must exist");
+  }
+});
+
 test("featured project evidence is shared and crawlable with explicit source actions", async () => {
   const { projects: featuredProjects } = JSON.parse(
     await readFile("static/profile.json", "utf8"),
