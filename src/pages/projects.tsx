@@ -16,6 +16,14 @@ const projects: ProjectData[] = [
     image: require(`${assetsDir}/devglobe.png`),
   },
   {
+    title: "Agent Brain",
+    description:
+      "A reusable AI work kit with editable Markdown preferences, role-specific workflows, task briefs, and quality checks. Generate a kit through the browser wizard or npx, then use it with your approved AI assistant.",
+    url: "https://sajeetharan.github.io/agent-brain/",
+    image: require("../../static/img/blog/agent-brain-promo-poster.jpg"),
+    role: "Author",
+  },
+  {
     title: "Angular Agent Kit",
     description:
       "A collection of AI coding agent skills for Angular development. Contains 45+ performance optimization rules across 8 categories. Works with GitHub Copilot, Claude Code, Cursor, and Gemini CLI.",
@@ -157,6 +165,11 @@ export default function Projects(): JSX.Element {
               working examples, and limitations in these walkthroughs.
             </p>
             <ul>
+              <li>
+                <Link to="/blogs/introducing-agent-brain">
+                  Agent Brain: reusable AI context and browser or CLI setup
+                </Link>
+              </li>
               <li>
                 <Link to="/blogs/building-devglobe-with-azure-cosmos-db">
                   DevGlobe: data flow, architecture, and developer discovery

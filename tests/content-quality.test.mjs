@@ -8,6 +8,41 @@ import redirects from "../worker/blog-redirects.mjs";
 
 const guide = "building-playful-portfolio-with-consent-first-ai";
 
+test("Agent Brain publishes both setup paths and is discoverable from the blog and projects", async () => {
+  const slug = "introducing-agent-brain";
+  for (const extension of ["html", "md"]) {
+    const article = await readFile(
+      `build/blogs/${slug}/index.${extension}`,
+      "utf8",
+    );
+    for (const value of [
+      "https://sajeetharan.github.io/agent-brain/#wizard",
+      "https://github.com/sajeetharan/agent-brain",
+      "npx agent-brain-starter init",
+      "Node.js 22 or newer",
+      "brain/AGENTS.md",
+      "evals/rubric.md",
+    ]) {
+      assert.ok(article.includes(value), `${extension}: missing ${value}`);
+    }
+  }
+  for (const page of ["blogs", "blogs/archive", "projects"]) {
+    const html = await readFile(`build/${page}/index.html`, "utf8");
+    assert.ok(html.includes(`href="/blogs/${slug}"`), page);
+  }
+  const projects = await readFile("build/projects/index.html", "utf8");
+  assert.match(projects, /<h2\b[^>]*>Agent Brain<\/h2>/);
+  assert.ok(
+    projects.includes('href="https://sajeetharan.github.io/agent-brain/"'),
+  );
+  const image = await readFile("build/img/blog/agent-brain-promo-poster.jpg");
+  assert.equal(image.readUInt16BE(0), 0xffd8);
+  const sitemap = await readFile("build/sitemap.xml", "utf8");
+  assert.ok(
+    sitemap.includes(`<loc>https://www.sajeetharan.dev/blogs/${slug}</loc>`),
+  );
+});
+
 test("WeAreDevelopers recap publishes the recording, slides and both conference photos", async () => {
   const slug = "teaching-ai-coding-agents-to-build-it-right-the-first-time";
   const recording = `https://www.wearedevelopers.com/videos/100652-${slug}`;
