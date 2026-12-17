@@ -207,6 +207,7 @@ const config: Config = {
         { to: "/blogs", label: "Writing", position: "left" },
         { to: "/talks", label: "Talks", position: "left" },
         { to: "/career", label: "About", position: "left" },
+        { type: "custom-terminal", position: "right" },
         {
           type: "dropdown",
           label: "More",

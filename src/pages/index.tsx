@@ -7,7 +7,6 @@ import Head from "@docusaurus/Head";
 import Image from "@theme/IdealImage";
 import { personSchema, profile } from "../data/profile";
 import { DeveloperDesk } from "../components/homepage/DeveloperDesk";
-import { PortfolioTerminal } from "../components/homepage/PortfolioTerminal";
 import { cosmosDbAgentKit, featuredProjects } from "../data/featured-projects";
 import NavbarSocialLinks from "../components/NavbarSocialLinks";
 import styles from "./index.module.scss";
@@ -125,7 +124,6 @@ export default function Home(): JSX.Element {
               <Link className={styles.secondaryCta} to="/blogs">
                 Read articles <span aria-hidden="true">&rarr;</span>
               </Link>
-              <PortfolioTerminal />
             </nav>
             <div className={styles.socials}>
               <NavbarSocialLinks inline />

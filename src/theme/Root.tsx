@@ -1,6 +1,7 @@
 import React, { useEffect, type ReactNode } from "react";
 import { useLocation } from "@docusaurus/router";
 import ContactWidget from "../components/ContactWidget";
+import { PortfolioTerminal } from "../components/PortfolioTerminal";
 import profile from "../../static/profile.json";
 import topics from "../data/topics.json";
 import { mentoringServices, topmateServiceUrl } from "../data/mentoring";
@@ -59,6 +60,7 @@ export default function Root({
   return (
     <>
       {children}
+      <PortfolioTerminal />
       {path !== "/hire-me" && <ContactWidget />}
     </>
   );

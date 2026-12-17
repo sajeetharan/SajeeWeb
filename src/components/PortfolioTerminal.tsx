@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { useHistory, useLocation } from "@docusaurus/router";
-import {
-  cosmosDbAgentKit,
-  featuredProjects,
-} from "../../data/featured-projects";
-import { profile } from "../../data/profile";
+import { cosmosDbAgentKit, featuredProjects } from "../data/featured-projects";
+import { profile } from "../data/profile";
 import {
   parseTerminalCommand,
   readTerminalHash,
@@ -12,20 +9,31 @@ import {
   terminalHelp,
   terminalPages,
   type PreviewCommand,
-} from "../../utils/terminal-commands";
+} from "../utils/terminal-commands";
 import styles from "./PortfolioTerminal.module.scss";
 
+const OPEN_EVENT = "portfolio-terminal:open";
 const suggestions = ["help", "whoami", "ls projects", "ls social", "share"];
 const pageNames = Object.keys(terminalPages).join(", ");
+const host = new URL(profile.url).host.replace(/^www\./, "");
 
 type Entry = { id: number; input?: string; content: ReactNode };
+
+function isEditable(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+  );
+}
 
 function CommandOutput({ command }: { command: PreviewCommand }): JSX.Element {
   switch (command) {
     case "help":
       return (
         <>
-          <dl className={styles.help}>
+          <p>Available commands:</p>
+          <dl className={styles.rows}>
             {Object.entries(terminalHelp).map(([name, description]) => (
               <React.Fragment key={name}>
                 <dt>{name}</dt>
@@ -33,40 +41,72 @@ function CommandOutput({ command }: { command: PreviewCommand }): JSX.Element {
               </React.Fragment>
             ))}
           </dl>
-          <p>Pages: {pageNames}.</p>
+          <p className={styles.dim}>Pages: {pageNames}</p>
         </>
       );
     case "whoami":
       return (
         <>
           <p>
-            {profile.name} / {profile.jobTitle} at {profile.employer.name}
+            {profile.name}, {profile.jobTitle} at {profile.employer.name}
           </p>
-          <p>{profile.summary}</p>
+          <p className={styles.dim}>{profile.summary}</p>
         </>
       );
     case "ls projects":
       return (
-        <ul className={styles.results}>
+        <dl className={styles.rows}>
           {[cosmosDbAgentKit, ...featuredProjects].map((project) => (
-            <li key={project.id}>
-              <a href={project.url}>{project.title}</a>
-              <p>{project.description}</p>
-            </li>
+            <React.Fragment key={project.id}>
+              <dt>
+                <a href={project.url}>{project.title}</a>
+              </dt>
+              <dd>{project.description}</dd>
+            </React.Fragment>
           ))}
-        </ul>
+        </dl>
       );
     case "ls social":
       return (
-        <ul className={styles.results}>
+        <dl className={styles.rows}>
           {Object.entries(profile.profiles).map(([name, url]) => (
-            <li key={name}>
-              <a href={url}>{name}</a>
-            </li>
+            <React.Fragment key={name}>
+              <dt>{name}</dt>
+              <dd>
+                <a href={url}>{url.replace(/^https?:\/\/(www\.)?/, "")}</a>
+              </dd>
+            </React.Fragment>
           ))}
-        </ul>
+        </dl>
       );
   }
+}
+
+/** Navbar item (`type: "custom-terminal"`) that opens the global terminal. */
+export function TerminalNavbarItem({
+  mobile = false,
+}: {
+  mobile?: boolean;
+}): JSX.Element | null {
+  // The launcher stays in the top bar on small screens, so skip the sidebar copy.
+  if (mobile) return null;
+  return (
+    <button
+      type="button"
+      className={`navbar__item navbar__link ${styles.launcher}`}
+      aria-haspopup="dialog"
+      aria-controls="portfolio-terminal"
+      aria-keyshortcuts="`"
+      aria-label="Terminal"
+      title="Open terminal (`)"
+      onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
+    >
+      <span className={styles.launcherMark} aria-hidden="true">
+        &gt;_
+      </span>
+      <span className={styles.launcherText}>Terminal</span>
+    </button>
+  );
 }
 
 export function PortfolioTerminal(): JSX.Element {
@@ -78,15 +118,11 @@ export function PortfolioTerminal(): JSX.Element {
   const lastPreview = useRef<PreviewCommand>();
   const openedFromLink = useRef(false);
   const sequence = useRef(0);
-  const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [entries, setEntries] = useState<Entry[]>([]);
 
   function showTerminal() {
-    if (dialog.current && !dialog.current.open) {
-      dialog.current.showModal();
-      setIsOpen(true);
-    }
+    if (dialog.current && !dialog.current.open) dialog.current.showModal();
     field.current?.focus();
   }
 
@@ -95,6 +131,30 @@ export function PortfolioTerminal(): JSX.Element {
     setEntries((previous) => [...previous, { id, input, content }]);
     return id;
   }
+
+  useEffect(() => {
+    const handleOpen = () => showTerminal();
+    const handleKey = (event: KeyboardEvent) => {
+      if (
+        event.key !== "`" ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        isEditable(event.target) ||
+        dialog.current?.open
+      ) {
+        return;
+      }
+      event.preventDefault();
+      showTerminal();
+    };
+    window.addEventListener(OPEN_EVENT, handleOpen);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, handleOpen);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, []);
 
   useEffect(() => {
     const command = readTerminalHash(hash);
@@ -164,6 +224,7 @@ export function PortfolioTerminal(): JSX.Element {
   function run(value: string) {
     const command = parseTerminalCommand(value);
     setInput("");
+    field.current?.focus();
     switch (command.kind) {
       case "empty":
         break;
@@ -173,7 +234,10 @@ export function PortfolioTerminal(): JSX.Element {
         break;
       case "unknown":
         append(
-          <p>Command not found. Type help to see what&rsquo;s available.</p>,
+          <p>
+            Command not found: {value.trim()}. Type help to see what&rsquo;s
+            available.
+          </p>,
           value.trim(),
         );
         break;
@@ -200,67 +264,52 @@ export function PortfolioTerminal(): JSX.Element {
   }
 
   return (
-    <>
-      <button
-        type="button"
-        className={styles.launcher}
-        aria-haspopup="dialog"
-        aria-controls="portfolio-terminal"
-        aria-expanded={isOpen}
-        onClick={showTerminal}
-      >
-        <span aria-hidden="true">&gt;_</span> Terminal
-      </button>
-      <dialog
-        ref={dialog}
-        id="portfolio-terminal"
-        className={styles.panel}
-        aria-labelledby="portfolio-terminal-title"
-        onClose={() => {
-          setIsOpen(false);
-          setInput("");
-          resetOutput();
-        }}
-        onCancel={(event) => {
+    <dialog
+      ref={dialog}
+      id="portfolio-terminal"
+      className={styles.panel}
+      aria-labelledby="portfolio-terminal-title"
+      onClose={() => {
+        setInput("");
+        resetOutput();
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        closeTerminal();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
           event.preventDefault();
           closeTerminal();
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && !event.nativeEvent.isComposing) {
-            event.preventDefault();
-            closeTerminal();
-          }
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) closeTerminal();
-        }}
-      >
-        <div className={styles.header}>
-          <span className={styles.mark} aria-hidden="true">
-            &gt;_
-          </span>
-          <div>
-            <h2 id="portfolio-terminal-title">Sajee&rsquo;s terminal</h2>
-            <p>Portfolio console / Read only</p>
-          </div>
-          <button
-            type="button"
-            className={styles.control}
-            onClick={closeTerminal}
-          >
-            Close
-          </button>
-        </div>
+        }
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) closeTerminal();
+      }}
+    >
+      <div className={styles.bar}>
+        <span className={styles.bullet} aria-hidden="true">
+          &gt;_
+        </span>
+        <h2 id="portfolio-terminal-title">{host} terminal</h2>
+        <span className={styles.hint} aria-hidden="true">
+          <kbd>`</kbd> open · <kbd>Esc</kbd> close
+        </span>
+        <button type="button" className={styles.close} onClick={closeTerminal}>
+          Close
+        </button>
+      </div>
+      <div className={styles.screen} onClick={() => field.current?.focus()}>
         <div
           ref={log}
-          className={styles.log}
+          className={styles.output}
           role="log"
           aria-label="Terminal output"
-          tabIndex={0}
+          tabIndex={-1}
         >
-          <p className={styles.welcome}>
-            Explore my work from the command line. Try <strong>help</strong> to
-            get started.
+          <p className={styles.dim}>
+            Welcome to the {host} terminal. Type &lsquo;help&rsquo; to get
+            started.
           </p>
           {entries.map((entry) => (
             <div className={styles.entry} key={entry.id}>
@@ -274,9 +323,17 @@ export function PortfolioTerminal(): JSX.Element {
             </div>
           ))}
         </div>
-        <div className={styles.prompt}>
-          <label htmlFor="portfolio-terminal-command" aria-hidden="true">
-            sajee:~$
+        <form
+          className={styles.prompt}
+          onSubmit={(event) => {
+            event.preventDefault();
+            run(input);
+          }}
+        >
+          <label htmlFor="portfolio-terminal-command">
+            <span className={styles.host}>{host}</span>{" "}
+            <span className={styles.sigil}>$</span>
+            <span className={styles.srOnly}>Terminal command</span>
           </label>
           <input
             ref={field}
@@ -284,44 +341,25 @@ export function PortfolioTerminal(): JSX.Element {
             type="text"
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-                event.preventDefault();
-                run(input);
-              }
-            }}
-            aria-label="Terminal command"
-            placeholder="Type a command"
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
+            enterKeyHint="go"
             maxLength={160}
           />
-          <button
-            type="button"
-            className={`${styles.control} ${styles.run}`}
-            onClick={() => run(input)}
-          >
-            Run
+        </form>
+      </div>
+      <div
+        className={styles.chips}
+        role="group"
+        aria-label="Suggested commands"
+      >
+        {suggestions.map((command) => (
+          <button type="button" key={command} onClick={() => run(command)}>
+            {command}
           </button>
-        </div>
-        <div
-          className={styles.suggestions}
-          role="group"
-          aria-label="Suggested commands"
-        >
-          {suggestions.map((command) => (
-            <button
-              type="button"
-              className={styles.control}
-              key={command}
-              onClick={() => run(command)}
-            >
-              {command}
-            </button>
-          ))}
-        </div>
-      </dialog>
-    </>
+        ))}
+      </div>
+    </dialog>
   );
 }
