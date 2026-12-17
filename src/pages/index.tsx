@@ -7,6 +7,7 @@ import Head from "@docusaurus/Head";
 import Image from "@theme/IdealImage";
 import { personSchema, profile } from "../data/profile";
 import { DeveloperDesk } from "../components/homepage/DeveloperDesk";
+import { PortfolioTerminal } from "../components/homepage/PortfolioTerminal";
 import { cosmosDbAgentKit, featuredProjects } from "../data/featured-projects";
 import NavbarSocialLinks from "../components/NavbarSocialLinks";
 import styles from "./index.module.scss";
@@ -391,6 +392,7 @@ export default function Home(): JSX.Element {
           <Link to="/contact">Contact</Link>
           <Link to="/topics">Topics</Link>
           <Link to="/privacy">Privacy</Link>
+          <PortfolioTerminal />
         </div>
       </footer>
     </Layout>

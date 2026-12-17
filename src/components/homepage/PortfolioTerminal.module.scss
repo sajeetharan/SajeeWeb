@@ -1,0 +1,241 @@
+.launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  span {
+    font-family: var(--ifm-font-family-monospace);
+    text-decoration: none;
+  }
+}
+
+.panel {
+  --terminal-bg: #0c1524;
+  --terminal-surface: #131f32;
+  --terminal-text: #e6edf7;
+  --terminal-muted: #a7b9d1;
+  --terminal-border: #586d89;
+  --terminal-accent: #8bdffc;
+  --terminal-gutter: clamp(0.75rem, 3vw, 1.5rem);
+
+  position: fixed;
+  inset: 0;
+  width: min(42rem, calc(100% - 1.5rem));
+  height: min(35rem, calc(100dvh - 1.5rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--terminal-border);
+  border-top: 3px solid var(--terminal-accent);
+  border-radius: 0.75rem;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  color-scheme: dark;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.9rem;
+  line-height: 1.55;
+
+  &[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+
+  &::backdrop {
+    background: rgb(5 10 20 / 72%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--terminal-accent);
+    outline-offset: 2px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem var(--terminal-gutter);
+  border-bottom: 1px solid var(--terminal-border);
+  background: var(--terminal-surface);
+
+  h2 {
+    margin: 0;
+    color: var(--terminal-text);
+    font-size: 1.1rem;
+  }
+
+  p {
+    color: var(--terminal-muted);
+    font-size: 0.75rem;
+  }
+}
+
+.mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--terminal-border);
+  border-radius: 0.4rem;
+  color: var(--terminal-accent);
+}
+
+.log {
+  min-width: 0;
+  padding: 1rem var(--terminal-gutter);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  a {
+    color: var(--terminal-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.welcome {
+  color: var(--terminal-muted);
+}
+
+.entry {
+  margin-top: 1rem;
+
+  p + p {
+    margin-top: 0.4rem;
+  }
+}
+
+.entry .echo {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+
+  span {
+    color: var(--terminal-accent);
+  }
+}
+
+.help {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
+  margin: 0 0 0.75rem;
+
+  dt {
+    color: var(--terminal-accent);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.results {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.prompt,
+.suggestions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.65rem var(--terminal-gutter);
+  border-top: 1px solid var(--terminal-border);
+  background: var(--terminal-surface);
+}
+
+.prompt {
+  align-items: center;
+
+  label {
+    color: var(--terminal-accent);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--terminal-border);
+    border-radius: 0.35rem;
+    background: var(--terminal-bg);
+    color: inherit;
+    font: inherit;
+    font-size: max(1rem, 16px);
+  }
+
+  input::placeholder {
+    color: var(--terminal-muted);
+  }
+}
+
+.suggestions {
+  flex-wrap: wrap;
+}
+
+.control {
+  min-height: 44px;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--terminal-border);
+  border-radius: 0.35rem;
+  background: var(--terminal-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--terminal-accent);
+    color: var(--terminal-accent);
+  }
+
+  &:active {
+    background: var(--terminal-surface);
+  }
+}
+
+.run {
+  border-color: var(--terminal-accent);
+  background: var(--terminal-accent);
+  color: var(--terminal-bg);
+  font-weight: 700;
+
+  &:hover {
+    background: var(--terminal-text);
+    color: var(--terminal-bg);
+  }
+
+  &:active {
+    color: var(--terminal-accent);
+  }
+}
+
+@media print {
+  .launcher,
+  .panel[open] {
+    display: none;
+  }
+}

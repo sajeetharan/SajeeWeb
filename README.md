@@ -44,6 +44,19 @@ the same artwork. Keep raster exports aligned with the SVG when editing the
 mark. The Apple icon has an opaque background so devices can apply their own mask.
 This branding applies to browser/bookmark icons, not the navbar portrait.
 
+### Portfolio terminal
+
+The homepage footer opens a browser-only terminal for exploring the portfolio.
+Try `help`, `whoami`, `ls projects`, `ls social`, or `open projects`. Project and
+social results use the same public data as the site. `clear` resets the output,
+and `exit` or Escape closes the terminal.
+
+Open `/#terminal` directly or link to a read-only result such as
+`/#terminal/ls%20projects`. `share` copies a link to the latest shareable result
+(or to the terminal itself), and shows the URL if clipboard access is unavailable.
+Commands are handled locally by a fixed list; there is no shell, arbitrary code
+execution, or command logging.
+
 ### Mentoring reviews
 
 The retained review component in `src/components/homepage/Reviews.tsx` contains
