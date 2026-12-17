@@ -125,6 +125,7 @@ export default function Home(): JSX.Element {
               <Link className={styles.secondaryCta} to="/blogs">
                 Read articles <span aria-hidden="true">&rarr;</span>
               </Link>
+              <PortfolioTerminal />
             </nav>
             <div className={styles.socials}>
               <NavbarSocialLinks inline />
@@ -392,7 +393,6 @@ export default function Home(): JSX.Element {
           <Link to="/contact">Contact</Link>
           <Link to="/topics">Topics</Link>
           <Link to="/privacy">Privacy</Link>
-          <PortfolioTerminal />
         </div>
       </footer>
     </Layout>

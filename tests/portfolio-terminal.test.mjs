@@ -54,19 +54,26 @@ test("shared links open read-only results without running action commands", () =
   }
 });
 
-test("the footer launcher is optional and its dialog stays out of Markdown exports", async () => {
+test("the homepage introduction includes an optional launcher outside Markdown exports", async () => {
   const html = await readFile("build/index.html", "utf8");
-  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
-  assert.ok(footer);
+  const intro = html.match(/<header\b[^>]*id="about"[\s\S]*?<\/header>/)?.[0];
+  assert.ok(intro);
   assert.match(
-    footer,
+    intro,
     /<button\b[^>]*aria-controls="portfolio-terminal"[^>]*aria-expanded="false"/,
   );
-  const dialog = footer.match(
-    /<dialog\b[^>]*id="portfolio-terminal"[^>]*>/,
-  )?.[0];
+  const actions = intro.match(
+    /<nav\b[^>]*aria-label="Browse my work"[^>]*>([\s\S]*?)<\/nav>/,
+  )?.[1];
+  assert.ok(actions);
+  assert.match(actions, /aria-controls="portfolio-terminal"/);
+  const dialog = html.match(/<dialog\b[^>]*id="portfolio-terminal"[^>]*>/)?.[0];
   assert.ok(dialog);
   assert.doesNotMatch(dialog, /\bopen(?:=|\s|>)/);
+  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer);
+  assert.doesNotMatch(footer, /aria-controls="portfolio-terminal"/);
   const markdown = await readFile("build/index.md", "utf8");
   assert.doesNotMatch(markdown, /Explore my work from the command line/);
+  assert.doesNotMatch(markdown, /aria-controls="portfolio-terminal"/);
 });

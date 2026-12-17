@@ -46,10 +46,10 @@ This branding applies to browser/bookmark icons, not the navbar portrait.
 
 ### Portfolio terminal
 
-The homepage footer opens a browser-only terminal for exploring the portfolio.
-Try `help`, `whoami`, `ls projects`, `ls social`, or `open projects`. Project and
-social results use the same public data as the site. `clear` resets the output,
-and `exit` or Escape closes the terminal.
+The homepage introduction opens a browser-only terminal for exploring the
+portfolio. Try `help`, `whoami`, `ls projects`, `ls social`, or `open projects`.
+Project and social results use the same public data as the site. `clear` resets
+the output, and `exit` or Escape closes the terminal.
 
 Open `/#terminal` directly or link to a read-only result such as
 `/#terminal/ls%20projects`. `share` copies a link to the latest shareable result

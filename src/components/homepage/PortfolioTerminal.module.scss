@@ -3,19 +3,31 @@
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
-  padding: 0;
-  border: 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 0.2rem;
   background: none;
   color: var(--ifm-color-primary);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 
   span {
     font-family: var(--ifm-font-family-monospace);
     text-decoration: none;
+  }
+
+  &:hover {
+    background: var(--ifm-color-primary);
+    color: var(--site-on-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 

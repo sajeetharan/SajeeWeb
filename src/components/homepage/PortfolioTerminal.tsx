@@ -235,7 +235,7 @@ export function PortfolioTerminal(): JSX.Element {
           if (event.target === event.currentTarget) closeTerminal();
         }}
       >
-        <header className={styles.header}>
+        <div className={styles.header}>
           <span className={styles.mark} aria-hidden="true">
             &gt;_
           </span>
@@ -250,7 +250,7 @@ export function PortfolioTerminal(): JSX.Element {
           >
             Close
           </button>
-        </header>
+        </div>
         <div
           ref={log}
           className={styles.log}
