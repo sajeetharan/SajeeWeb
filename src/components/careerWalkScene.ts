@@ -1,10 +1,13 @@
 import * as THREE from "three";
 
+type HardwareKind = "desktop" | "notebook" | "ultrabook" | "workstation" | "ai";
+
 export type WalkMilestone = {
   year: number;
   label: string;
   title: string;
   color: string;
+  hardware: { kind: HardwareKind; label: string };
   logos?: readonly string[];
   product?: string;
 };
@@ -26,8 +29,7 @@ type Options = {
   milestones: WalkMilestone[];
   awardYears: number[];
   years: WalkYear[];
-  reducedMotion: boolean;
-  faceUrl: string;
+  personUrl: string;
   onYear: (year: number) => void;
   onEnd: () => void;
 };
@@ -37,10 +39,6 @@ const colors = {
   path: 0x223047,
   answer: 0xffad78,
   build: 0x79efd0,
-  skin: 0xb9785a,
-  shirt: 0x8a8589,
-  trousers: 0x2c3e5c,
-  shoe: 0xe6e8ec,
 };
 
 const secondsPerYear = 1.6;
@@ -120,15 +118,7 @@ function labelTexture(
 
 export function createCareerWalk(
   host: HTMLElement,
-  {
-    milestones,
-    awardYears,
-    years,
-    reducedMotion,
-    faceUrl,
-    onYear,
-    onEnd,
-  }: Options,
+  { milestones, awardYears, years, personUrl, onYear, onEnd }: Options,
 ): CareerWalkController {
   const startYear = milestones[0].year;
   const endYear = milestones[milestones.length - 1].year;
@@ -260,6 +250,64 @@ export function createCareerWalk(
     return new THREE.Sprite(spriteMaterial);
   };
 
+  function hardwareDisplay(kind: HardwareKind, color: number) {
+    const display = new THREE.Group();
+    const laptop = kind !== "desktop" && kind !== "workstation";
+    const thick = kind === "notebook";
+    const chassis = material(
+      kind === "desktop" ? 0xb7af9f : thick ? 0x4b5565 : 0x97a8be,
+    );
+    const screen = material(color, {
+      emissive: color,
+      emissiveIntensity: 0.45,
+    });
+    const keys = material(0x243147);
+    const box = (
+      surface: THREE.Material,
+      size: [number, number, number],
+      x: number,
+      y: number,
+      z: number,
+    ) => {
+      const mesh = new THREE.Mesh(
+        track(new THREE.BoxGeometry(...size)),
+        surface,
+      );
+      mesh.position.set(x, y, z);
+      display.add(mesh);
+    };
+
+    box(material(0x33445a), [1.32, 0.72, 0.72], 0, 0.36, 0);
+    if (laptop) {
+      const height = thick ? 0.09 : 0.045;
+      box(chassis, [1.04, height, 0.61], 0, 0.72 + height / 2, 0);
+      box(keys, [0.83, 0.012, 0.28], 0, 0.73 + height, -0.02);
+      box(chassis, [1.04, 0.62, height], 0, 1.02 + height, -0.29);
+      box(
+        screen,
+        [thick ? 0.86 : 0.96, 0.51, 0.016],
+        0,
+        1.02 + height,
+        -0.29 + height / 2,
+      );
+      if (kind === "ai") box(keys, [0.18, 0.18, 0.018], 0, 1.05, -0.235);
+    } else {
+      const desktop = kind === "desktop";
+      const count = desktop ? 1 : 2;
+      for (let i = 0; i < count; i += 1) {
+        const x = desktop ? -0.16 : (i - 0.5) * 0.64;
+        const width = desktop ? 0.74 : 0.61;
+        const depth = desktop ? 0.43 : 0.09;
+        box(chassis, [width, 0.5, depth], x, 1.19, -0.07);
+        box(chassis, [0.13, 0.23, 0.15], x, 0.84, -0.07);
+        box(screen, [width - 0.12, 0.37, 0.016], x, 1.19, -0.07 + depth / 2);
+      }
+      box(keys, [0.68, 0.04, 0.19], 0, 0.74, 0.23);
+      if (desktop) box(chassis, [0.25, 0.63, 0.53], 0.45, 1.035, -0.02);
+    }
+    return display;
+  }
+
   // Company gates mark each role change on the path.
   const gates = milestones.map((milestone) => {
     const point = pointAt(milestone.year);
@@ -297,6 +345,14 @@ export function createCareerWalk(
     group.add(label);
     group.position.copy(point);
     scene.add(group);
+    const computer = hardwareDisplay(milestone.hardware.kind, color);
+    const tangent = curve.getTangent(progressAt(milestone.year));
+    computer.position
+      .copy(point)
+      .addScaledVector(side, 1.65)
+      .addScaledVector(tangent, 1.5);
+    computer.rotation.y = Math.atan2(side.x, side.z);
+    scene.add(computer);
     return { year: milestone.year, gateMaterial, nearPostMaterial };
   });
 
@@ -357,148 +413,21 @@ export function createCareerWalk(
   }
   highlightYear(startYear);
 
-  // The walker: life-size proportions with Sajee's own face.
+  // Keep the supplied portrait as a still photo; it travels with the timeline.
   const walker = new THREE.Group();
-  const body = new THREE.Group();
-  walker.add(body);
-  const tee = material(colors.shirt, { roughness: 0.92 });
-  const skin = material(colors.skin, { roughness: 0.72 });
-  const jeans = material(colors.trousers, { roughness: 0.88 });
-  const shoes = material(colors.shoe, { roughness: 0.55 });
-  const segment = (
-    length: number,
-    radius: number,
-    segmentMaterial: THREE.Material,
-  ) => {
-    const pivot = new THREE.Group();
-    const mesh = new THREE.Mesh(
-      track(new THREE.CapsuleGeometry(radius, length - radius * 2, 6, 12)),
-      segmentMaterial,
-    );
-    mesh.position.y = -length / 2;
-    const end = new THREE.Group();
-    end.position.y = -length;
-    pivot.add(mesh, end);
-    return { pivot, end };
-  };
-
-  const legs = [-1, 1].map((direction) => {
-    const thigh = segment(0.48, 0.085, jeans);
-    thigh.pivot.position.set(direction * 0.1, 0.97, 0);
-    const shin = segment(0.46, 0.064, jeans);
-    thigh.end.add(shin.pivot);
-    const shoe = new THREE.Mesh(
-      track(new THREE.CapsuleGeometry(0.055, 0.17, 4, 10)),
-      shoes,
-    );
-    shoe.rotation.x = Math.PI / 2;
-    shoe.position.set(0, -0.02, 0.06);
-    shin.end.add(shoe);
-    body.add(thigh.pivot);
-    return { hip: thigh.pivot, knee: shin.pivot };
-  });
-  const pelvis = new THREE.Mesh(
-    track(new THREE.CapsuleGeometry(0.12, 0.1, 4, 12)),
-    jeans,
+  const personMaterial = track(
+    new THREE.SpriteMaterial({
+      transparent: true,
+      alphaTest: 0.05,
+      depthWrite: false,
+    }),
   );
-  pelvis.rotation.z = Math.PI / 2;
-  pelvis.scale.set(1, 1, 0.75);
-  pelvis.position.y = 0.97;
-  body.add(pelvis);
-
-  const torso = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.21, 0.17, 0.56, 20)),
-    tee,
-  );
-  torso.position.y = 1.27;
-  torso.scale.z = 0.62;
-  const shoulders = new THREE.Mesh(
-    track(new THREE.CapsuleGeometry(0.08, 0.3, 4, 12)),
-    tee,
-  );
-  shoulders.rotation.z = Math.PI / 2;
-  shoulders.scale.set(1, 1, 0.85);
-  shoulders.position.y = 1.52;
-  const neck = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(0.05, 0.058, 0.14, 12)),
-    skin,
-  );
-  neck.position.y = 1.62;
-  body.add(torso, shoulders, neck);
-
-  // An open blazer appears once the walker reaches Microsoft.
-  const blazer = new THREE.Mesh(
-    track(
-      new THREE.CylinderGeometry(
-        0.225,
-        0.188,
-        0.6,
-        24,
-        1,
-        true,
-        0.5,
-        Math.PI * 2 - 1,
-      ),
-    ),
-    material(0x26324a, { roughness: 0.8, side: THREE.DoubleSide }),
-  );
-  blazer.position.y = 1.27;
-  blazer.scale.z = 0.66;
-  body.add(blazer);
-  const badgeMaterial = material(0xffffff, { emissiveIntensity: 0.5 });
-  const badge = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.075, 0.1, 0.012)),
-    badgeMaterial,
-  );
-  badge.position.set(0.09, 1.36, 0.135);
-  body.add(badge);
-
-  const arms = [-1, 1].map((direction) => {
-    const upper = segment(0.3, 0.056, skin);
-    upper.pivot.position.set(direction * 0.25, 1.52, 0);
-    upper.pivot.rotation.z = direction * 0.07;
-    const sleeve = new THREE.Mesh(
-      track(new THREE.CylinderGeometry(0.075, 0.068, 0.17, 14)),
-      tee,
-    );
-    sleeve.position.y = -0.07;
-    upper.pivot.add(sleeve);
-    const lower = segment(0.27, 0.047, skin);
-    upper.end.add(lower.pivot);
-    const hand = new THREE.Mesh(
-      track(new THREE.SphereGeometry(0.052, 12, 10)),
-      skin,
-    );
-    hand.scale.set(0.8, 1.3, 1);
-    hand.position.y = -0.03;
-    lower.end.add(hand);
-    body.add(upper.pivot);
-    return { shoulder: upper.pivot, elbow: lower.pivot };
-  });
-
-  const faceHeight = 0.5;
-  const faceGeometry = track(new THREE.PlaneGeometry(1, faceHeight, 8, 1));
-  const faceVertices = faceGeometry.getAttribute("position");
-  for (let i = 0; i < faceVertices.count; i += 1) {
-    const across = faceVertices.getX(i) * 2;
-    faceVertices.setZ(i, 0.068 - 0.025 * across * across);
-  }
-  // Seat the bottom of the portrait just inside the neck rather than in front of it.
-  faceGeometry.translate(0, faceHeight / 2 - 0.025, 0);
-  const face = new THREE.Mesh(
-    faceGeometry,
-    track(
-      new THREE.MeshBasicMaterial({
-        transparent: true,
-        alphaTest: 0.25,
-      }),
-    ),
-  );
-  face.rotation.y = -Math.PI / 3;
-  face.visible = false;
-  neck.add(face);
+  const person = new THREE.Sprite(personMaterial);
+  person.center.set(0.5, 0);
+  person.visible = false;
+  walker.add(person);
   new THREE.TextureLoader().load(
-    faceUrl,
+    personUrl,
     (texture) => {
       if (disposed) {
         texture.dispose();
@@ -506,40 +435,18 @@ export function createCareerWalk(
       }
       texture.colorSpace = THREE.SRGBColorSpace;
       track(texture);
-      face.scale.x = faceHeight * (texture.image.width / texture.image.height);
-      face.material.map = texture;
-      face.material.needsUpdate = true;
-      face.visible = true;
+      person.scale.set((texture.image.width / texture.image.height) * 2, 2, 1);
+      personMaterial.map = texture;
+      personMaterial.needsUpdate = true;
+      person.visible = true;
       if (!running) renderer.render(scene, camera);
     },
     undefined,
     (error) => {
-      if (!disposed)
-        console.warn("Career walk portrait could not load.", error);
+      if (!disposed) console.warn("Career walk photo could not load.", error);
     },
   );
 
-  const backpack = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.34, 0.42, 0.16)),
-    material(0x39475c),
-  );
-  backpack.position.set(0, 1.3, -0.21);
-  body.add(backpack);
-  const laptop = new THREE.Group();
-  const laptopMaterial = material(0x9aa8ba, { metalness: 0.5 });
-  const base = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.38, 0.025, 0.26)),
-    laptopMaterial,
-  );
-  const screen = new THREE.Mesh(
-    track(new THREE.BoxGeometry(0.38, 0.25, 0.015)),
-    material(colors.build, { emissive: colors.build, emissiveIntensity: 0.9 }),
-  );
-  screen.position.set(0, 0.12, -0.13);
-  screen.rotation.x = -0.25;
-  laptop.add(base, screen);
-  laptop.position.set(0, 1.08, 0.34);
-  body.add(laptop);
   // A small AI companion joins the walker in the final chapter.
   const companion = new THREE.Mesh(
     track(new THREE.IcosahedronGeometry(0.16, 1)),
@@ -579,12 +486,14 @@ export function createCareerWalk(
   let reportedYear = startYear;
   let target: number | null = null;
   let playing = false;
-  let stride = 0;
-  let phase = 0;
   let running = false;
   let inView = true;
   let frame = 0;
   let last = performance.now();
+  const motionPreference = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  let reducedMotion = motionPreference.matches;
   const cameraTarget = new THREE.Vector3();
   const look = new THREE.Vector3();
 
@@ -634,12 +543,7 @@ export function createCareerWalk(
     }
 
     const chapter = chapterAt(year);
-    badgeMaterial.color.set(milestones[chapter].color);
-    badgeMaterial.emissive.set(milestones[chapter].color);
-    blazer.visible = chapter >= 2 && chapter < milestones.length - 1;
-    backpack.visible = chapter < 2;
-    laptop.visible = chapter === milestones.length - 1;
-    companion.visible = laptop.visible;
+    companion.visible = chapter === milestones.length - 1;
     gates.forEach((gate) => {
       const reached = gate.year <= year + 0.001 ? 0.75 : 0.12;
       gate.gateMaterial.emissiveIntensity =
@@ -666,32 +570,6 @@ export function createCareerWalk(
     const tangent = curve.getTangent(progressAt(year));
     walker.position.copy(point);
     walker.rotation.y = Math.atan2(tangent.x, tangent.z);
-    const walking = !reducedMotion && speed > 0.01;
-    stride = THREE.MathUtils.lerp(
-      stride,
-      walking ? 1 : 0,
-      Math.min(1, delta * 6),
-    );
-    phase += delta * (5 + Math.min(speed, 4) * 1.6) * stride;
-    // A natural gait: knees bend while the leg swings through, elbows stay soft.
-    legs.forEach((leg, index) => {
-      const legPhase = phase + index * Math.PI;
-      leg.hip.rotation.x = Math.sin(legPhase) * 0.5 * stride;
-      leg.knee.rotation.x =
-        -Math.max(0, Math.cos(legPhase)) * 0.9 * stride - 0.04;
-    });
-    arms.forEach((arm, index) => {
-      const armPhase = phase + (index ? 0 : Math.PI);
-      arm.shoulder.rotation.x = laptop.visible
-        ? -0.75
-        : Math.sin(armPhase) * 0.42 * stride;
-      arm.elbow.rotation.x = laptop.visible
-        ? -0.85
-        : -0.18 - Math.max(0, -Math.sin(armPhase)) * 0.35 * stride;
-    });
-    body.position.y = (Math.abs(Math.cos(phase)) - 1) * 0.035 * stride;
-    // Turn three-quarters toward the camera so the face and chest stay in view.
-    body.rotation.y = -0.6 + Math.sin(phase) * 0.06 * stride;
     const time = performance.now() / 1000;
     companion.position.set(
       Math.cos(time * 2) * 0.75,
@@ -784,6 +662,18 @@ export function createCareerWalk(
     }
   }
 
+  function onMotionPreferenceChange(event: MediaQueryListEvent) {
+    reducedMotion = event.matches;
+    if (reducedMotion) {
+      playing = false;
+      target = null;
+      year = Math.round(year);
+      update(0);
+      renderer.render(scene, camera);
+    }
+  }
+
+  motionPreference.addEventListener("change", onMotionPreferenceChange);
   const resizeObserver = new ResizeObserver(() => {
     resize();
     if (!running) renderer.render(scene, camera);
@@ -831,6 +721,7 @@ export function createCareerWalk(
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       document.removeEventListener("visibilitychange", syncLoop);
+      motionPreference.removeEventListener("change", onMotionPreferenceChange);
       disposables.forEach((item) => item.dispose());
       renderer.dispose();
       renderer.domElement.remove();

@@ -37,9 +37,10 @@ test("the career story starts at the first role and uses the public profile's ch
   );
   assert.match(
     story,
-    /role="img" aria-label="A 3D figure of Sajeetharan, shown with his photo as the face, walks/,
+    /role="img" aria-label="A cutout photo of Sajeetharan moves along a 2011 to 2026 career path in a still pose/,
   );
-  assert.match(story, />Play walk<\/button>/);
+  assert.match(story, />Play timeline<\/button>/);
+  assert.match(story, /Illustrative setup: Tower desktop with a CRT monitor/);
   assert.deepEqual(
     [...story.matchAll(/<li data-kind="([^"]+)"/g)].map(([, kind]) => kind),
     ["answer", "build"],
@@ -51,6 +52,15 @@ test("the career story starts at the first role and uses the public profile's ch
   );
   assert.match(story, /href="#activity-title"[^>]*>Explore 2011 in the charts/);
   assert.match(html, /href="\/contact#recruiters"[^>]*>Discuss a role/);
+});
+
+test("the career timeline uses the optimized transparent photo sprite", async () => {
+  const image = await readFile("static/img/career-walk-person.webp");
+  assert.equal(image.toString("ascii", 0, 4), "RIFF");
+  assert.equal(image.toString("ascii", 8, 12), "WEBP");
+  const source = await readFile("src/components/careerWalkScene.ts", "utf8");
+  assert.match(source, /new THREE\.Sprite\(personMaterial\)/);
+  assert.match(source, /personUrl/);
 });
 
 test("the walk exposes award and recognition stops in the year they began on both pages", async () => {

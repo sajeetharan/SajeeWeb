@@ -67,7 +67,10 @@ test("the homepage follows the introduction with the career walk before the sele
     /<section\b[^>]*data-career-walk="true"[^>]*>[\s\S]*?<\/section>/,
   )?.[0];
   assert.ok(walk);
-  assert.match(walk, /A 3D figure of Sajeetharan, shown with his photo/);
+  assert.match(
+    walk,
+    /A cutout photo of Sajeetharan moves along a 2011 to 2026 career path in a still pose/,
+  );
   assert.match(walk, /href="\/contributions">Explore the full Stack Overflow/);
   assert.doesNotMatch(walk, /href="#activity-title"/);
   const hero = main.match(/<header\b[^>]*id="about"[\s\S]*?<\/header>/)?.[0];

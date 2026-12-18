@@ -12,28 +12,32 @@ type Chapter = WalkMilestone & { milestone: string; description: string };
 const microsoftLogo = "career-microsoft.svg";
 const roleStories: Record<
   number,
-  Pick<Chapter, "color" | "description" | "logos" | "product">
+  Pick<Chapter, "color" | "description" | "hardware" | "logos" | "product">
 > = {
   2011: {
     color: "#6cb6ff",
+    hardware: { kind: "desktop", label: "Tower desktop with a CRT monitor" },
     logos: ["career-duo-world.png"],
     description:
       "I start out building full-stack SaaS products, then join Stack Overflow and begin answering questions in public.",
   },
   2016: {
     color: "#ffd166",
+    hardware: { kind: "notebook", label: "Full-size development laptop" },
     logos: ["career-99x.svg"],
     description:
       "I lead enterprise engineering teams. 2017 becomes my busiest year on Stack Overflow, and the orange pillars peak.",
   },
   2019: {
     color: "#3fb4ff",
+    hardware: { kind: "ultrabook", label: "Thin-and-light laptop" },
     logos: [microsoftLogo],
     description:
       "I help enterprise customers adopt Azure. My Stack Overflow answers taper off as GitHub activity climbs.",
   },
   2020: {
     color: "#c7b2ff",
+    hardware: { kind: "workstation", label: "Dual-monitor workstation" },
     logos: [microsoftLogo, "career-cosmos-db.svg"],
     product: "Azure Cosmos DB",
     description:
@@ -63,6 +67,7 @@ const chapters: Chapter[] = [
     title: "Building with AI",
     milestone: "The AI era",
     color: "#79efd0",
+    hardware: { kind: "ai", label: "AI-era development laptop" },
     description:
       "I now build with an AI pair programmer at my side. So far in 2026, I have made 1,877 GitHub contributions and posted no Stack Overflow answers.",
   },
@@ -110,6 +115,18 @@ export default function ContributionCareerWalk({
   const [scene, setScene] = useState<"loading" | "ready" | "fallback">(
     "loading",
   );
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = (event: MediaQueryListEvent) => {
+      setReducedMotion(event.matches);
+      if (event.matches) setPlaying(false);
+    };
+    setReducedMotion(preference.matches);
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
 
   const chapterIndex = chapters.reduce(
     (current, chapter, index) => (chapter.year <= year ? index : current),
@@ -143,8 +160,7 @@ export default function ContributionCareerWalk({
             answers,
             github,
           })),
-          reducedMotion,
-          faceUrl: `${imageBase}career-walk-face.webp`,
+          personUrl: `${imageBase}career-walk-person.webp`,
           onYear: setYear,
           onEnd: () => setPlaying(false),
         });
@@ -189,6 +205,13 @@ export default function ContributionCareerWalk({
 
   function togglePlayback() {
     interacted.current = true;
+    if (reducedMotion && !playing) {
+      const destination = atEnd ? firstYear : lastYear;
+      controller.current?.goTo(destination, true);
+      setYear(destination);
+      setPlaying(false);
+      return;
+    }
     if (playing) {
       controller.current?.pause();
       setPlaying(false);
@@ -207,12 +230,14 @@ export default function ContributionCareerWalk({
   }
 
   const buttonLabel = playing
-    ? "Pause walk"
+    ? "Pause timeline"
     : atEnd
-      ? "Replay walk"
-      : year === firstYear
-        ? "Play walk"
-        : "Continue walk";
+      ? "Replay timeline"
+      : reducedMotion
+        ? `Skip to ${lastYear}`
+        : year === firstYear
+          ? "Play timeline"
+          : "Continue timeline";
 
   return (
     <div className={styles.player}>
@@ -221,13 +246,13 @@ export default function ContributionCareerWalk({
           ref={hostRef}
           className={styles.canvasHost}
           role="img"
-          aria-label="A 3D figure of Sajeetharan, shown with his photo as the face, walks along a career path from 2011 to 2026, passing branded gates for each role and gold markers for award years. Orange pillars show yearly Stack Overflow answers, and green pillars show yearly GitHub contributions."
+          aria-label="A cutout photo of Sajeetharan moves along a 2011 to 2026 career path in a still pose, passing company gates, illustrative period-inspired computers, and gold award markers. Orange pillars show yearly Stack Overflow answers, and green pillars show yearly GitHub contributions."
         />
         {scene !== "ready" && (
           <p className={styles.sceneStatus}>
             {scene === "loading"
-              ? "Loading the 3D walk..."
-              : "3D view unavailable. The numbers below still play through each year."}
+              ? "Loading the career timeline..."
+              : "3D timeline unavailable. The numbers below still play through each year."}
           </p>
         )}
         <div className={styles.hud} aria-hidden="true">
@@ -355,6 +380,9 @@ export default function ContributionCareerWalk({
             {chapter.year} / {chapter.milestone} / {chapter.title}
           </p>
           <p className={styles.description}>{chapter.description}</p>
+          <p className={styles.hardware}>
+            Illustrative setup: {chapter.hardware.label}
+          </p>
         </div>
         <div className={styles.evidence}>
           <p className={styles.evidenceLabel}>

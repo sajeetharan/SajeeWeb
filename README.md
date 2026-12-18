@@ -309,15 +309,17 @@ their saved choice.
 
 Contributions (`/contributions`) pairs a Three.js career walk with annual
 public Stack Overflow answers, GitHub profile-calendar contributions, and
-sitewide Stack Overflow questions. A figure walks from 2011 to 2026 through a
-gate for each role, using titles, companies, and start years from the public
-profile. The gates show the published Duo World mark for DuoSoftware, 99x and
-Microsoft marks, and the Azure Cosmos DB product mark at the 2020 Microsoft
-milestone. The figure has life-size proportions, knee and elbow bends, and a
-front-facing portrait from the site's avatar (`static/img/career-walk-face.webp`)
-mounted on the neck so it turns and moves with the walker.
-A chest badge takes each chapter's colour.
+sitewide Stack Overflow questions. A transparent cutout from the supplied
+photo moves in a still pose along the 2011–2026 timeline, passing gates for
+each role using titles, companies, and start years from the public profile.
+Limb motion is not synthesized. The gates show the published Duo World mark
+for DuoSoftware, 99x and Microsoft marks, and the Azure Cosmos DB product mark
+at the 2020 Microsoft milestone. The cutout
+(`static/img/career-walk-person.webp`) is a local processed asset; the original
+source photo is not included.
 The year markers highlight the current year, and award years appear in gold.
+Each career gate also shows a period-inspired computer setup, from a tower
+desktop to an AI-era laptop. These are illustrative, not a hardware inventory.
 Awards and the Stack Overflow recognition come from the same
 `src/data/awards.ts` as the Awards page. Each appears when the walk reaches
 its first listed year; visitors can also jump directly to an award year.
@@ -327,9 +329,10 @@ Each year leaves an orange answers pillar and a green GitHub pillar. Sitewide
 question counts are shown separately in the charts, not in the walk.
 `src/components/careerWalkScene.ts` loads only in the browser. It pauses
 offscreen and disposes its WebGL resources on unmount. Playback starts once
-on its own when the stage first comes into view, unless a visitor has already
-used the controls, and milestone buttons jump to a role. With reduced motion enabled,
-the scene jumps between years without walking or particles.
+on its own when the stage first comes into view, unless reduced motion is
+enabled or a visitor has already used the controls. Milestone buttons jump to
+a role; with reduced motion enabled, playback controls jump to the beginning
+or end without transitional motion or particles.
 Without WebGL, the year and award readouts still work.
 
 The local gate artwork uses the [Duo World](https://www.duoworld.com/) and
