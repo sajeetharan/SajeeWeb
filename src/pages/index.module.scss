@@ -30,7 +30,7 @@
 
   p {
     color: var(--ifm-color-emphasis-700);
-    line-height: 1.75;
+    line-height: 1.65;
   }
 
   a {
@@ -58,8 +58,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 3rem;
-  padding: 2.5rem 0;
+  gap: 2rem;
+  padding: 2rem 0;
 }
 
 .introCopy {
@@ -169,7 +169,7 @@
 }
 
 .section {
-  padding: 3.5rem 0;
+  padding: 2.75rem 0;
   border-top: 1px solid var(--ifm-color-emphasis-300);
 }
 
@@ -477,8 +477,8 @@
 @media (max-width: 900px) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: 3rem 0;
+    gap: 1rem;
+    padding: 1.5rem 0;
   }
 
   .home h1 {
@@ -508,7 +508,7 @@
   }
 
   .section {
-    padding: 2.5rem 0;
+    padding: 2rem 0;
   }
 }
 

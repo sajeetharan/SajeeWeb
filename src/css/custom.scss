@@ -369,7 +369,7 @@ h3 {
 .blog-post-page {
   .main-wrapper > .container {
     max-width: 62rem;
-    margin-block: 3rem 5rem;
+    margin-block: 2rem 3rem;
     padding-inline: 1.5rem;
 
     > .row {
@@ -397,11 +397,11 @@ h3 {
 
   article {
     > header {
-      margin-bottom: 2rem;
+      margin-bottom: 1.25rem;
 
       h1 {
         max-width: 26ch;
-        margin-bottom: 1.25rem;
+        margin-bottom: 0.75rem;
         font-size: clamp(1.8rem, 3.8vw, 2.65rem);
         line-height: 1.2;
         letter-spacing: -0.025em;
@@ -418,11 +418,11 @@ h3 {
       > p,
       > ul,
       > ol {
-        margin-bottom: 1.35em;
+        margin-bottom: 1.1em;
       }
 
       h2 {
-        margin-top: 2.75rem;
+        margin-top: 2rem;
         margin-bottom: 1rem;
         font-size: clamp(1.4rem, 2.5vw, 1.8rem);
         line-height: 1.35;
@@ -459,18 +459,18 @@ h3 {
     overflow-y: auto;
     border-left-color: var(--ifm-color-emphasis-200);
     font-size: 0.8rem;
-    line-height: 1.6;
+    line-height: 1.45;
 
     a {
       display: block;
       min-height: 44px;
-      padding-block: 0.4rem;
+      padding-block: 0.25rem;
     }
   }
 
   @media (max-width: 996px) {
     .main-wrapper > .container {
-      margin-block: 2rem 3rem;
+      margin-block: 1.5rem 2.5rem;
       padding-inline: 1.25rem;
 
       > .row {
