@@ -56,7 +56,7 @@
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 3rem;
   padding: 2.5rem 0;
@@ -441,48 +441,8 @@
   }
 }
 
-.deskDisclosure {
-  min-width: 0;
-  border-block: 1px solid var(--ifm-color-emphasis-200);
-
-  summary {
-    cursor: pointer;
-    padding: 1rem 0;
-    font-weight: 600;
-    min-height: 44px;
-
-    span {
-      font-size: 0.8rem;
-      color: var(--ifm-color-emphasis-600);
-      font-weight: 400;
-      margin-left: 1rem;
-    }
-
-    &:hover {
-      color: var(--ifm-color-primary);
-    }
-  }
-}
-
-.deskContent {
-  max-width: 720px;
-  padding: 1.5rem 0;
-  margin: auto;
-}
-
-@media (min-width: 901px) {
-  .deskDisclosure {
-    min-height: clamp(23rem, 42vw, 29rem);
-    border: 0;
-
-    &[open] > summary {
-      display: none;
-    }
-  }
-
-  .deskContent {
-    padding: 0;
-  }
+.careerWalk {
+  padding: 0 0 3.5rem;
 }
 
 .mentoring {
@@ -580,10 +540,5 @@
 
   .articleArrow {
     display: none;
-  }
-
-  .deskDisclosure summary span {
-    display: block;
-    margin: 0.25rem 0 0 1rem;
   }
 }

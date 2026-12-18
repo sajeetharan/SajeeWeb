@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
@@ -6,7 +6,7 @@ import Heading from "@theme/Heading";
 import Head from "@docusaurus/Head";
 import Image from "@theme/IdealImage";
 import { personSchema, profile } from "../data/profile";
-import { DeveloperDesk } from "../components/homepage/DeveloperDesk";
+import ContributionCareerWalk from "../components/ContributionCareerWalk";
 import { cosmosDbAgentKit, featuredProjects } from "../data/featured-projects";
 import NavbarSocialLinks from "../components/NavbarSocialLinks";
 import styles from "./index.module.scss";
@@ -63,19 +63,6 @@ const selectedWriting = [
 
 export default function Home(): JSX.Element {
   const { siteConfig } = useDocusaurusContext();
-  const deskDisclosure = useRef<HTMLDetailsElement>(null);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 901px)");
-    const syncDesk = () => {
-      if (deskDisclosure.current) {
-        deskDisclosure.current.open = desktop.matches;
-      }
-    };
-    syncDesk();
-    desktop.addEventListener("change", syncDesk);
-    return () => desktop.removeEventListener("change", syncDesk);
-  }, []);
 
   return (
     <Layout description={siteConfig.tagline} noFooter>
@@ -129,16 +116,31 @@ export default function Home(): JSX.Element {
               <NavbarSocialLinks inline />
             </div>
           </div>
-          <details ref={deskDisclosure} className={styles.deskDisclosure}>
-            <summary>
-              Explore my desk
-              <span>A small, interactive detour</span>
-            </summary>
-            <div className={styles.deskContent}>
-              <DeveloperDesk />
-            </div>
-          </details>
         </header>
+
+        <section
+          className={styles.careerWalk}
+          aria-labelledby="career-walk-title"
+          data-career-walk
+        >
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>2011 to 2026 / Career in motion</p>
+              <h2 id="career-walk-title">
+                Fifteen years, one walk: from answering to building.
+              </h2>
+              <p className={styles.sectionDescription}>
+                Watch me walk past each company I joined while my Stack Overflow
+                answers fade and my GitHub contributions pick up as I build with
+                AI.
+              </p>
+            </div>
+            <Link className={styles.textLink} to="/contributions">
+              See the data <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+          <ContributionCareerWalk />
+        </section>
 
         <section className={styles.section} aria-labelledby="featured-projects">
           <div className={styles.sectionHeading}>

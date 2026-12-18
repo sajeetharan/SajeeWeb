@@ -122,6 +122,7 @@ test("homepage work and selected articles are meaningful without JavaScript", as
     .replace(projectCards, " ")
     .replace(selectedArticles, " ")
     .replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, " ")
+    .replace(/<section\b[^>]*data-career-walk[^>]*>[\s\S]*?<\/section>/g, " ")
     .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/g, " ")
     .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, " ")
     .replace(/<div\b[^>]*\shidden(?:="[^"]*")?[^>]*>[\s\S]*?<\/div>/gi, " ")
@@ -162,7 +163,7 @@ test("homepage mentoring stays concise and links to the full mentoring journey",
   assert.doesNotMatch(section, /<iframe\b/);
 });
 
-test("homepage preserves section targets and keeps the optional desk collapsed", async () => {
+test("homepage preserves section targets without auto-opened disclosures", async () => {
   const html = await readFile("build/index.html", "utf8");
   assert.doesNotMatch(html, /<nav\b[^>]*aria-label="Homepage sections"/);
   for (const section of ["work", "mentoring", "talks", "about", "connect"]) {

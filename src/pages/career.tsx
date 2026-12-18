@@ -1,5 +1,6 @@
 import React from "react";
 import Layout from "@theme/Layout";
+import Heading from "@theme/Heading";
 import Link from "@docusaurus/Link";
 import Head from "@docusaurus/Head";
 import { featuredProjects } from "../data/featured-projects";
@@ -74,9 +75,19 @@ export default function Career(): JSX.Element {
             </p>
           </section>
           <section aria-labelledby="experience-title">
-            <h2 id="experience-title" className={styles.experienceTitle}>
+            <Heading
+              as="h2"
+              id="experience-title"
+              tabIndex={-1}
+              className={styles.experienceTitle}
+            >
               Professional experience
-            </h2>
+            </Heading>
+            <p>
+              <Link to="/contributions#career-story">
+                Play the career story with my Stack Overflow and GitHub activity
+              </Link>
+            </p>
             <div className={styles.timeline}>
               {profile.careerHistory.map((entry, idx) => (
                 <div key={idx} className={styles.timelineItem}>

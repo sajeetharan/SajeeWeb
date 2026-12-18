@@ -16,7 +16,7 @@ async function loadTypeScript(file) {
   );
 }
 
-test("the homepage pairs the introduction with one desk before the selected work", async () => {
+test("the homepage follows the introduction with the career walk before the selected work", async () => {
   const html = await readFile("build/index.html", "utf8");
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
@@ -25,7 +25,7 @@ test("the homepage pairs the introduction with one desk before the selected work
     assert.ok(main.includes(label));
   }
   assert.match(main, /Hi, I&#x27;m Sajee\./);
-  assert.match(main, /data-character-pose="tab"/);
+  assert.doesNotMatch(main, /data-developer-desk|data-character-pose/);
   assert.doesNotMatch(main, /Nine moods, one developer|data-portrait-/);
   assert.match(main, /data-mentoring-source="homepage"/);
   assert.match(html, /id="work"[^>]*href="\/projects"/);
@@ -33,7 +33,7 @@ test("the homepage pairs the introduction with one desk before the selected work
   assert.match(main, /href="#featured-projects"/);
   const introduction = main
     .match(/<h1\b[\s\S]*?<\/header>/)?.[0]
-    ?.split(/<div\b[^>]*data-developer-desk/)[0];
+    ?.split(/<\/header>/)[0];
   assert.ok(introduction);
   const actions = introduction.match(
     /<nav\b[^>]*aria-label="Browse my work"[^>]*>([\s\S]*?)<\/nav>/,
@@ -51,26 +51,27 @@ test("the homepage pairs the introduction with one desk before the selected work
   assert.doesNotMatch(introduction, /Microsoft MVP|Google Developer Expert/);
   assert.match(main, /<h2\b[^>]*id="featured-projects"/);
   assert.ok(
-    main.indexOf('data-developer-desk="true"') <
-      main.indexOf('id="featured-projects"') &&
+    main.indexOf("</header>") < main.indexOf('data-career-walk="true"') &&
+      main.indexOf('data-career-walk="true"') <
+        main.indexOf('id="featured-projects"') &&
       main.indexOf('id="featured-projects"') <
         main.indexOf('id="writing-title"'),
-    "the hero desk must precede projects, followed by selected writing",
+    "the career walk must follow the hero and precede projects, then writing",
   );
   assert.ok(
     main.indexOf('aria-label="Browse my work"') <
       main.indexOf('aria-label="Social profiles"'),
   );
   assert.match(main, /href="\/career">Professional background/);
-  const desk = main.match(/<details\b[^>]*>[\s\S]*?<\/details>/)?.[0];
-  assert.ok(desk);
-  assert.doesNotMatch(desk.match(/<details\b[^>]*>/)[0], /\bopen\b/);
-  assert.match(desk, /<summary>Explore my desk/);
-  assert.match(desk, /data-developer-desk="true"/);
+  const walk = main.match(
+    /<section\b[^>]*data-career-walk="true"[^>]*>[\s\S]*?<\/section>/,
+  )?.[0];
+  assert.ok(walk);
+  assert.match(walk, /A 3D figure of Sajeetharan, shown with his photo/);
+  assert.match(walk, /href="\/contributions">Explore the full Stack Overflow/);
+  assert.doesNotMatch(walk, /href="#activity-title"/);
   const hero = main.match(/<header\b[^>]*id="about"[\s\S]*?<\/header>/)?.[0];
   assert.ok(hero);
-  assert.ok(hero.includes(desk), "the desk belongs beside the introduction");
-  assert.equal((main.match(/data-developer-desk="true"/g) ?? []).length, 1);
   assert.doesNotMatch(hero, /wearedevelopers-india-2026-on-stage\.jpg/);
   const writingSection = main.match(
     /<section\b[^>]*aria-labelledby="writing-title"[\s\S]*?<\/section>/,

@@ -7,7 +7,15 @@ test("navigation prioritizes work and keeps secondary pages accessible", async (
   const html = await readFile("build/index.html", "utf8");
   const navbar = html.match(/<nav\b[^>]*aria-label="Main"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(navbar);
-  const labels = ["Projects", "Writing", "Talks", "About", "More"];
+  const labels = [
+    "Projects",
+    "Writing",
+    "Talks",
+    "Contributions",
+    "Office",
+    "About",
+    "More",
+  ];
   let previous = -1;
   for (const label of labels) {
     const position = navbar.indexOf(`>${label}`);
@@ -28,6 +36,8 @@ test("navigation prioritizes work and keeps secondary pages accessible", async (
   for (const url of [
     "/career",
     "/talks",
+    "/contributions",
+    "/office",
     "/awards",
     "/developers",
     "/contact",

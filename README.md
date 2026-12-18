@@ -182,8 +182,8 @@ Button text switches from white to graphite to maintain contrast. Shared theme t
 rather than hard-coded cyan. Existing browser-tab artwork is unchanged.
 
 The landing page in `src/pages/index.tsx` uses an editorial, work-first layout.
-The introduction pairs the interactive desk with one primary Projects action
-and a quieter Articles link. Three selected projects follow, with a real
+The introduction has one primary Projects action and a quieter Articles link.
+The Three.js career walk follows it, then three selected projects, with a real
 DevGlobe screenshot or labeled architecture sketches, contribution details,
 design decisions, explicit "My contribution" and "What shipped" facts, and source,
 demo, and build-note links where available. Contribution and outcome text stays
@@ -195,11 +195,10 @@ on-stage photograph, make writing and speaking discoverable without loading
 embeds or external thumbnails.
 Update these curated selections in `src/pages/index.tsx`, keeping dates,
 destinations, and project notes aligned with the linked material.
-The desk sits beside the introduction above 900px and opens automatically.
-At 900px and below, it follows the introduction in a compact, initially closed
-"Explore my desk" disclosure. A media-query listener updates its native open
-state when crossing the breakpoint, without duplicating the scene or its IDs.
-Without JavaScript the disclosure stays manually operable at every width.
+The career walk plays once, automatically, when it first scrolls mostly into
+view, then offers Replay. On the homepage its link goes to `/contributions`.
+The illustrated desk lives on its own page, Office (`/office`, in
+`src/pages/office.tsx`).
 The background section follows the selected projects, articles, and talk.
 The Happy to help section leads with the free, self-guided PM checklist and
 offers a separate Talk through a question link, rather than a mentoring pitch.
@@ -301,12 +300,51 @@ snapshot in `src/data/mentoring.ts` is retained.
 The photographic playground, line portrait, and greeting-eyes components remain available but are not
 mounted on the homepage.
 
-The shared navbar shows Projects, Writing, Talks, and About directly, with
+The shared navbar shows Projects, Writing, Talks, Contributions, Office, and About directly, with
 Awards, Happy to help, Developers, Contact, and Hire Me under More.
 The compact brand title sits beside the logo, and mobile navigation retains
 the native menu. No routes were removed. Light mode is the default, with system
 preference and the theme toggle still supported; returning visitors retain
 their saved choice.
+
+Contributions (`/contributions`) pairs a Three.js career walk with annual
+public Stack Overflow answers, GitHub profile-calendar contributions, and
+sitewide Stack Overflow questions. A figure walks from 2011 to 2026 through a
+gate for each role, using titles, companies, and start years from the public
+profile. The gates show the published Duo World mark for DuoSoftware, 99x and
+Microsoft marks, and the Azure Cosmos DB product mark at the 2020 Microsoft
+milestone. The figure has life-size proportions, knee and elbow bends, and a
+front-facing portrait from the site's avatar (`static/img/career-walk-face.webp`)
+mounted on the neck so it turns and moves with the walker.
+A chest badge takes each chapter's colour.
+The year markers highlight the current year, and award years appear in gold.
+Awards and the Stack Overflow recognition come from the same
+`src/data/awards.ts` as the Awards page. Each appears when the walk reaches
+its first listed year; visitors can also jump directly to an award year.
+The Google Developer Expert and Microsoft MVP callouts use marks cropped from
+the award photographs already on the site.
+Each year leaves an orange answers pillar and a green GitHub pillar. Sitewide
+question counts are shown separately in the charts, not in the walk.
+`src/components/careerWalkScene.ts` loads only in the browser. It pauses
+offscreen and disposes its WebGL resources on unmount. Playback starts once
+on its own when the stage first comes into view, unless a visitor has already
+used the controls, and milestone buttons jump to a role. With reduced motion enabled,
+the scene jumps between years without walking or particles.
+Without WebGL, the year and award readouts still work.
+
+The local gate artwork uses the [Duo World](https://www.duoworld.com/) and
+[99x](https://99x.io/) site marks, the
+[Microsoft square mark](https://commons.wikimedia.org/wiki/File:Microsoft_icon.svg),
+and the [Azure Cosmos DB icon from the Azure Resources extension](https://github.com/microsoft/vscode-azureresourcegroups/blob/main/resources/azureIcons/AzureCosmosDb.svg)
+with its [MIT notice](static/img/career-cosmos-db-license.txt).
+
+The charts use a checked-in snapshot in `src/data/contribution-history.json`,
+with no runtime API calls. To refresh it, query the Stack Exchange API's
+`/users/1749403/answers` and `/questions` with `site=stackoverflow`,
+`filter=total`, and UTC creation-date bounds (`fromdate` and inclusive
+`todate`). For GitHub, use the signed-out profile calendar for each year and
+sum only the days through the cutoff for a partial year. Keep pre-account
+years as `null` and update the cutoff, labels, and narrative if the coverage changes.
 
 ### Recruiter and collaborator paths
 

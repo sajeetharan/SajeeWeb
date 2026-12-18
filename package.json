@@ -44,12 +44,14 @@
     "react-dom": "^18.0.0",
     "react-typed": "^2.0.12",
     "sass": "^1.70.0",
+    "three": "^0.180.0",
     "typed.js": "^2.1.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.1.1",
     "@docusaurus/tsconfig": "^3.1.1",
     "@docusaurus/types": "^3.1.1",
+    "@types/three": "^0.180.0",
     "@typescript-eslint/eslint-plugin": "^7.0.1",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.0",

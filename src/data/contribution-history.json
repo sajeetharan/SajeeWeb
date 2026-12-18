@@ -1,0 +1,22 @@
+{
+  "through": "2026-12-17",
+  "years": [
+    { "year": 2010, "answers": null, "github": null, "questions": 688353 },
+    { "year": 2011, "answers": null, "github": null, "questions": 1179997 },
+    { "year": 2012, "answers": 31, "github": null, "questions": 1611802 },
+    { "year": 2013, "answers": 69, "github": 1, "questions": 2016121 },
+    { "year": 2014, "answers": 613, "github": 9, "questions": 2113407 },
+    { "year": 2015, "answers": 139, "github": 22, "questions": 2175575 },
+    { "year": 2016, "answers": 802, "github": 51, "questions": 2182709 },
+    { "year": 2017, "answers": 1874, "github": 189, "questions": 2099263 },
+    { "year": 2018, "answers": 1705, "github": 126, "questions": 1875544 },
+    { "year": 2019, "answers": 691, "github": 173, "questions": 1755527 },
+    { "year": 2020, "answers": 428, "github": 226, "questions": 1854885 },
+    { "year": 2021, "answers": 199, "github": 211, "questions": 1534073 },
+    { "year": 2022, "answers": 90, "github": 346, "questions": 1334554 },
+    { "year": 2023, "answers": 38, "github": 422, "questions": 787533 },
+    { "year": 2024, "answers": 14, "github": 378, "questions": 398293 },
+    { "year": 2025, "answers": 1, "github": 799, "questions": 108855 },
+    { "year": 2026, "answers": 0, "github": 1877, "questions": 20731 }
+  ]
+}

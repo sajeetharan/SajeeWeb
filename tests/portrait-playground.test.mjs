@@ -138,7 +138,7 @@ test("every prop has deterministic expression reactions with independent use cou
 });
 
 test("the office shows one lifelike pose without playful actions or a separate panel", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   assert.doesNotMatch(
     html,
     /Nine moods, one developer|data-portrait-|portrait-reaction-status|Slap my portrait|Play with my portrait/,
@@ -157,11 +157,11 @@ test("the office shows one lifelike pose without playful actions or a separate p
     html,
     /data-line-portrait|data-drawing-path|data-greeting-eyes|Reveal original photo/,
   );
-  assert.match(html, /<h1\b[^>]*>Hi, I&#x27;m Sajee\.<\/h1>/);
+  assert.match(html, /<h1\b[^>]*>My office<\/h1>/);
 });
 
 test("every portrait stays behind the desktop while the Tab hand can reach the keyboard", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   const desktop = html.match(
     /<path\b[^>]*data-office-desktop="true"[^>]*d="(M[^"]+?)V719L0 765Z"/,
   )?.[1];
@@ -211,7 +211,7 @@ test("the realistic portrait reserves scene space and disables pose transitions 
 });
 
 test("independent office objects provide navigation with Projects, GitHub, and Instagram", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   assert.equal((html.match(/data-developer-desk="true"/g) ?? []).length, 1);
   const nav = html.match(
     /<nav\b[^>]*aria-label="Explore my developer desk"[^>]*>[\s\S]*?<\/nav>/,
@@ -253,7 +253,7 @@ test("independent office objects provide navigation with Projects, GitHub, and I
 });
 
 test("the office includes Microsoft branding and existing MVP and GDE award photographs", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   assert.match(
     html,
     /<a\b(?=[^>]*data-office-employer-link="true")(?=[^>]*href="https:\/\/in\.linkedin\.com\/in\/sajeetharan")(?=[^>]*aria-label="Microsoft: view my LinkedIn profile")[^>]*>/,
@@ -277,7 +277,7 @@ test("the office includes Microsoft branding and existing MVP and GDE award phot
 });
 
 test("the optional office keeps persistent navigation labels without duplicate shortcuts", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   assert.match(
     html,
     /data-desk-explore-hint="true">Explore my desk\. Every labeled object is a link\.<\/p>/,
@@ -338,7 +338,7 @@ test("the optional office keeps persistent navigation labels without duplicate s
 });
 
 test("office links retain independent artwork and the keyboard retains its animated key", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   const links = [
     ...html.matchAll(
       /<a\b[^>]*data-desk-object="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g,
@@ -413,7 +413,7 @@ test("office links retain independent artwork and the keyboard retains its anima
 });
 
 test("the portrait has a tooltip-free animation target without floating shirt overlays", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   const trigger = html.match(/<button\b[^>]*data-character-trigger[^>]*>/)?.[0];
   assert.ok(trigger);
   assert.match(trigger, /aria-label="Animate my portrait"/);
@@ -454,7 +454,7 @@ test("lifelike full-character poses have matching transparent frames within the 
 });
 
 test("printed portrait photographs are the only content of each crossfade layer", async () => {
-  const html = await readFile("build/index.html", "utf8");
+  const html = await readFile("build/office/index.html", "utf8");
   const ancestors = [];
   let posesFound = 0;
   for (const [tag] of html.matchAll(/<\/?g\b[^>]*>|<image\b[^>]*>/g)) {
