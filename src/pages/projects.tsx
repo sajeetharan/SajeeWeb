@@ -53,7 +53,7 @@ const projects: ProjectData[] = [
   },
   {
     ...cosmosDbAgentKit,
-    image: require(`${assetsDir}/cosmosdb-agent-kit.jpg`),
+    image: require("../../static/img/cosmosdb-agent-kit.jpg"),
   },
   {
     title: "Cosmos Graphic",

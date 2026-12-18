@@ -145,6 +145,10 @@ test("the introduction features Cosmos DB Agent Kit with its source and shipped 
   assert.match(proof, /Azure Cosmos DB Agent Kit/);
   assert.match(
     proof,
+    /<img\b[^>]*src="\/img\/cosmosdb-agent-kit\.jpg"[^>]*alt=""/,
+  );
+  assert.match(
+    proof,
     /45\+ performance optimization rules across 8 categories/,
   );
   assert.match(

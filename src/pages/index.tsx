@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 import Heading from "@theme/Heading";
@@ -63,6 +64,7 @@ const selectedWriting = [
 
 export default function Home(): JSX.Element {
   const { siteConfig } = useDocusaurusContext();
+  const agentKitArtwork = useBaseUrl("/img/cosmosdb-agent-kit.jpg");
 
   return (
     <Layout description={siteConfig.tagline} noFooter>
@@ -89,21 +91,6 @@ export default function Home(): JSX.Element {
               AI agents, create reusable skills and MCP integrations, and bring
               AI into developer workflows.
             </p>
-            <div
-              className={styles.shippedWork}
-              data-intro-project={cosmosDbAgentKit.id}
-            >
-              <p className={styles.eyebrow}>One thing I shipped</p>
-              <Link
-                to={cosmosDbAgentKit.url}
-                className={styles.textLink}
-                data-portfolio-project={cosmosDbAgentKit.id}
-                data-portfolio-action="source"
-              >
-                {cosmosDbAgentKit.title} <span aria-hidden="true">&rarr;</span>
-              </Link>
-              <p>{cosmosDbAgentKit.description}</p>
-            </div>
             <nav className={styles.primaryActions} aria-label="Browse my work">
               <Link className={styles.projectCta} to="#featured-projects">
                 View projects <span aria-hidden="true">&rarr;</span>
@@ -115,6 +102,29 @@ export default function Home(): JSX.Element {
             <div className={styles.socials}>
               <NavbarSocialLinks inline />
             </div>
+          </div>
+          <div
+            className={styles.shippedWork}
+            data-intro-project={cosmosDbAgentKit.id}
+          >
+            <img
+              className={styles.shippedArtwork}
+              src={agentKitArtwork}
+              alt=""
+              width="1024"
+              height="1024"
+              loading="lazy"
+            />
+            <p className={styles.eyebrow}>One thing I shipped</p>
+            <Link
+              to={cosmosDbAgentKit.url}
+              className={styles.textLink}
+              data-portfolio-project={cosmosDbAgentKit.id}
+              data-portfolio-action="source"
+            >
+              {cosmosDbAgentKit.title} <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <p>{cosmosDbAgentKit.description}</p>
           </div>
         </header>
 
