@@ -160,7 +160,7 @@ export default function ContributionCareerWalk({
             answers,
             github,
           })),
-          personUrl: `${imageBase}career-walk-person.webp`,
+          personUrl: `${imageBase}career-walk-run.webp`,
           onYear: setYear,
           onEnd: () => setPlaying(false),
         });
@@ -246,7 +246,7 @@ export default function ContributionCareerWalk({
           ref={hostRef}
           className={styles.canvasHost}
           role="img"
-          aria-label="A cutout photo of Sajeetharan moves along a 2011 to 2026 career path in a still pose, passing company gates, illustrative period-inspired computers, and gold award markers. Orange pillars show yearly Stack Overflow answers, and green pillars show yearly GitHub contributions."
+          aria-label="A cutout photo of Sajeetharan moves along a 2011 to 2026 career path in a running animation, passing company gates, illustrative period-inspired computers, and gold award markers. Orange pillars show yearly Stack Overflow answers, and green pillars show yearly GitHub contributions."
         />
         {scene !== "ready" && (
           <p className={styles.sceneStatus}>
