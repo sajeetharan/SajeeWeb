@@ -69,7 +69,7 @@ test("the homepage follows the introduction with the career walk before the sele
   assert.ok(walk);
   assert.match(
     walk,
-    /A cutout photo of Sajeetharan moves along a 2011 to 2026 career path in a still pose/,
+    /A cutout photo of Sajeetharan moves along a 2011 to 2026 career path in a running animation/,
   );
   assert.match(walk, /href="\/contributions">Explore the full Stack Overflow/);
   assert.doesNotMatch(walk, /href="#activity-title"/);
