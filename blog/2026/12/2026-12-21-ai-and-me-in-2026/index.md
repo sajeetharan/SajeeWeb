@@ -18,6 +18,8 @@ description: "A technical year-in-review on building AI developer experiences: a
 
 <!-- truncate -->
 
+![My 2026 AI year-in-review infographic with yearly metrics, talk images, and an AI workflow diagram.](/img/blog/ai-and-me-2026-year-in-review.png)
+
 ## From expertise to agent skills
 
 Early in the year, I started packaging Angular-specific performance guidance as skills coding agents could use in a developer's workflow. I later applied the same approach to database guidance. The temptation was to write down everything: query patterns, data modeling, indexing, SDK details, and every edge case we'd seen. One skill grew past 2,000 lines.
