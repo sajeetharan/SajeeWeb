@@ -413,7 +413,11 @@ export function createCareerWalk(
   }
   highlightYear(startYear);
 
-  // Keep the supplied portrait as a still photo; it travels with the timeline.
+  // The photo is a horizontal sheet of run-cycle frames, stepped by distance.
+  const runFrames = 6;
+  const framesPerYear = 16;
+  let runFrame = 0;
+  let stride = 0;
   const walker = new THREE.Group();
   const personMaterial = track(
     new THREE.SpriteMaterial({
@@ -434,8 +438,14 @@ export function createCareerWalk(
         return;
       }
       texture.colorSpace = THREE.SRGBColorSpace;
+      texture.repeat.set(1 / runFrames, 1);
+      texture.offset.x = runFrame / runFrames;
       track(texture);
-      person.scale.set((texture.image.width / texture.image.height) * 2, 2, 1);
+      person.scale.set(
+        (texture.image.width / runFrames / texture.image.height) * 2,
+        2,
+        1,
+      );
       personMaterial.map = texture;
       personMaterial.needsUpdate = true;
       person.visible = true;
@@ -534,6 +544,12 @@ export function createCareerWalk(
       }
     }
     const speed = Math.abs(year - before) / Math.max(delta, 0.0001);
+
+    if (!reducedMotion && delta > 0) {
+      stride += Math.abs(year - before) * framesPerYear;
+      runFrame = Math.floor(stride) % runFrames;
+    }
+    if (personMaterial.map) personMaterial.map.offset.x = runFrame / runFrames;
 
     const wholeYear = Math.floor(year + 0.0001);
     if (wholeYear !== reportedYear) {

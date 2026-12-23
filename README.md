@@ -309,13 +309,14 @@ their saved choice.
 
 Contributions (`/contributions`) pairs a Three.js career walk with annual
 public Stack Overflow answers, GitHub profile-calendar contributions, and
-sitewide Stack Overflow questions. A transparent cutout from the supplied
-photo moves in a still pose along the 2011–2026 timeline, passing gates for
-each role using titles, companies, and start years from the public profile.
-Limb motion is not synthesized. The gates show the published Duo World mark
+sitewide Stack Overflow questions. A transparent six-frame run cycle cut from
+a supplied photo sheet runs along the 2011–2026 timeline, stepping frames by
+distance travelled (it holds a single frame under reduced motion), passing
+gates for each role using titles, companies, and start years from the public
+profile. The gates show the published Duo World mark
 for DuoSoftware, 99x and Microsoft marks, and the Azure Cosmos DB product mark
-at the 2020 Microsoft milestone. The cutout
-(`static/img/career-walk-person.webp`) is a local processed asset; the original
+at the 2020 Microsoft milestone. The sprite sheet
+(`static/img/career-walk-run.webp`) is a local processed asset; the original
 source photo is not included.
 The year markers highlight the current year, and award years appear in gold.
 Each career gate also shows a period-inspired computer setup, from a tower
